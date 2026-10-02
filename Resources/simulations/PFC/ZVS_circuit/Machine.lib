@@ -1,0 +1,222 @@
+* ================================================================
+* EVENT BASED 3-PHASE / 6-FET CONTROLLER
+* ================================================================
+
+.param KSENSE=5m
+.param I_ZVS=20
+
+* Current threshold expressed as voltage
+.param VZVS={I_ZVS*KSENSE}
+
+
+* ================================================================
+* THRESHOLD COMPARATORS
+* ================================================================
+
+* ZVS comparator
+* High when current is below the ZVS threshold
+BZCMP ZCMP 0 V=if(V(CS+,CS-)<{VZVS},1,0)
+
+* REF comparator
+* High when sensed current is above the REF reference
+BRCMP RCMP 0 V=if(V(CS+,CS-)>V(VREF),1,0)
+
+
+* ================================================================
+* EVENT GENERATION
+*
+* The state machine should react to a crossing/event,
+* not remain enabled while the comparator stays high.
+*
+* ZVS event = positive-going transition of ZCMP
+* REF event = positive-going transition of RCMP
+* ================================================================
+
+BZEVT ZVS_EVT 0 V=ddt(V(ZCMP))
+BREVT REF_EVT 0 V=ddt(V(RCMP))
+
+
+* ================================================================
+* STATE MACHINE
+* ================================================================
+
+.machine 1p
+
+* ------------------------------------------------
+* STATE VALUES
+* ------------------------------------------------
+
+* Single low-side states
+.state L1       1
+.state L2       2
+.state L3       3
+
+* Two low-side states
+.state L12      12
+.state L23      23
+.state L31      31
+
+* Three low-side states
+.state L123     123
+
+* All high-side
+* suffix indicates which L must be activated next
+.state ALLH1    101
+.state ALLH2    102
+.state ALLH3    103
+
+
+* ================================================================
+* INITIAL / ALL HIGH STATES
+* ================================================================
+
+* Start with all high-side FETs requested ON.
+* First ZVS event starts phase 1.
+
+.rule ALLH1 L1 V(ZVS_EVT)>0
+
+* Recovery / normal continuation for other phase positions
+.rule ALLH2 L2 V(ZVS_EVT)>0
+.rule ALLH3 L3 V(ZVS_EVT)>0
+
+
+* ================================================================
+* SINGLE LOW-SIDE STATES
+* ================================================================
+
+* ---------------- L1 ----------------
+
+* Normal low-duty operation:
+* 1L -> 1H
+* next low-side phase = 2
+.rule L1 ALLH2 V(REF_EVT)>0
+
+* Recovery / higher duty:
+* 1L -> 2L
+.rule L1 L12 V(ZVS_EVT)>0
+
+
+* ---------------- L2 ----------------
+
+.rule L2 ALLH3 V(REF_EVT)>0
+.rule L2 L23 V(ZVS_EVT)>0
+
+
+* ---------------- L3 ----------------
+
+.rule L3 ALLH1 V(REF_EVT)>0
+.rule L3 L31 V(ZVS_EVT)>0
+
+
+* ================================================================
+* TWO LOW-SIDE STATES
+* ================================================================
+
+* ---------------- L1 + L2 ----------------
+
+* iREF corresponds to oldest low-side phase = 1
+* therefore:
+*
+*       1L OFF
+*       1H ON
+*
+* remaining low-side = 2L
+
+.rule L12 L2 V(REF_EVT)>0
+
+* Another ZVS before REF:
+*
+*       1L + 2L -> 1L + 2L + 3L
+*
+.rule L12 L123 V(ZVS_EVT)>0
+
+
+* ---------------- L2 + L3 ----------------
+
+* oldest low-side = 2
+.rule L23 L3 V(REF_EVT)>0
+
+* another ZVS -> all three low
+.rule L23 L123 V(ZVS_EVT)>0
+
+
+* ---------------- L3 + L1 ----------------
+
+* oldest low-side = 3
+.rule L31 L1 V(REF_EVT)>0
+
+* another ZVS -> all three low
+.rule L31 L123 V(ZVS_EVT)>0
+
+
+* ================================================================
+* THREE LOW-SIDE STATE
+* ================================================================
+
+* Current sequence:
+*
+*       1L 2L 3L
+*
+* First iREF turns 1L OFF and 1H ON.
+*
+* Result:
+*
+*       1H 2L 3L
+*
+.rule L123 L23 V(REF_EVT)>0
+
+
+* An additional ZVS while all three low-side devices
+* are already ON cannot select a fourth phase.
+*
+* Therefore no ZVS transition is defined in L123.
+*
+* The next valid event must be an iREF event.
+
+
+* ================================================================
+* OUTPUT REQUESTS
+*
+* .output generates a 1 mA current.
+* 1 kohm converts this into a 0/1 V logic signal.
+* The following 5-V buffers then produce the actual gate signal.
+* ================================================================
+
+
+* ---------------- PHASE 1 LOW ----------------
+
+.output (REQ1L) \
+ (state==1) | (state==12) | (state==31) | (state==123)
+
+* ---------------- PHASE 1 HIGH ----------------
+
+.output (REQ1H) \
+ (state==2) | (state==3) | (state==23) | \
+ (state==101) | (state==102) | (state==103)
+
+
+* ---------------- PHASE 2 LOW ----------------
+
+.output (REQ2L) \
+ (state==2) | (state==12) | (state==23) | (state==123)
+
+* ---------------- PHASE 2 HIGH ----------------
+
+.output (REQ2H) \
+ (state==1) | (state==3) | (state==31) | \
+ (state==101) | (state==102) | (state==103)
+
+
+* ---------------- PHASE 3 LOW ----------------
+
+.output (REQ3L) \
+ (state==3) | (state==23) | (state==31) | (state==123)
+
+* ---------------- PHASE 3 HIGH ----------------
+
+.output (REQ3H) \
+ (state==1) | (state==2) | (state==12) | \
+ (state==101) | (state==102) | (state==103)
+
+
+.endmachine

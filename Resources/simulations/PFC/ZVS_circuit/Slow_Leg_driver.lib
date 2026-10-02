@@ -1,0 +1,81 @@
+* ============================================================
+* SYNCHRONOUS RECTIFIER - ONE LEG GATE DRIVER
+*
+* Pins:
+*   AC_P = AC input +
+*   AC_N = AC input -
+*   GH   = High-side FET gate
+*   SH   = High-side FET source
+*   GL   = Low-side FET gate
+*   SL   = Low-side FET source
+*
+* Parameters:
+*   VDRV  = gate-drive voltage
+*   VDEAD = deadzone around zero crossing
+*   TRISE = gate rising time
+*   TFALL = gate falling time
+*
+* Control voltage:
+*   VAC = V(AC_P,AC_N)
+*
+* Operation:
+*   VAC > +VDEAD  -> HS ON, LS OFF
+*   VAC < -VDEAD  -> HS OFF, LS ON
+*   |VAC|<=VDEAD  -> BOTH OFF
+*
+* ============================================================
+
+.subckt SYNC_RECT_CTRL AC_P AC_N GH SH GL SL
++ params: VDRV=16 VDEAD=10 TRISE=40n TFALL=20n
+
+* ------------------------------------------------------------
+* Differential AC polarity detection
+* ------------------------------------------------------------
+
+* High-side command
+BHS_CMD HS_CMD 0 V={if(V(AC_P,AC_N)>VDEAD,1,0)}
+
+* Low-side command
+BLS_CMD LS_CMD 0 V={if(V(AC_P,AC_N)<-VDEAD,1,0)}
+
+
+* ------------------------------------------------------------
+* Slewed high-side gate command
+*
+* A-device:
+*   input  = terminal 1
+*   output = terminal 7
+*   common = terminal 8
+* ------------------------------------------------------------
+
+AHS HS_CMD 0 0 0 0 0 HS_LOGIC 0 BUF
++ Vhigh={VDRV}
++ Vlow=0
++ Ref=0.5
++ Trise={TRISE}
++ Tfall={TFALL}
+
+
+* ------------------------------------------------------------
+* Slewed low-side gate command
+* ------------------------------------------------------------
+
+ALS LS_CMD 0 0 0 0 0 LS_LOGIC 0 BUF
++ Vhigh={VDRV}
++ Vlow=0
++ Ref=0.5
++ Trise={TRISE}
++ Tfall={TFALL}
+
+
+* ------------------------------------------------------------
+* Convert the gate command into VGS-relative outputs
+*
+* GH = SH + V(GATE_COMMAND)
+* GL = SL + V(GATE_COMMAND)
+* ------------------------------------------------------------
+
+BHS_GATE GH SH V={V(HS_LOGIC)}
+BLS_GATE GL SL V={V(LS_LOGIC)}
+
+.ends SYNC_RECT_CTRL
