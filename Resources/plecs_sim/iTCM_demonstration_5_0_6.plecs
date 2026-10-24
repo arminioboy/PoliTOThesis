@@ -28,11 +28,11 @@ Plecs {
   AlgebraicLoopWithStateMachineMsg "3"
   AssertionAction "1"
   FixedPointDatatypeOverride "1"
-  InitializationCommands "%simulation start_up angle (>0) \ntheta=(1/100)*pi;"
+  InitializationCommands "%simulation start_up angle (>0) \ntheta=(40/100)*pi;"
 "\n\n%converter fixed charateristics\ndeadtime=17e-9;\ni_ac_max=35;\ni_REF=30;"
 "\ni_ZVS=0;\n\n%converter input parameters\nVin_rms=230;\nVin_pk=Vin_rms*sqrt("
 "2);\nF=50;\n\n%converter output parameters\nVout=400;\nPout=5000;\ni_ac_pk=(P"
-"out/Vin_rms)*sqrt(2);\n\n%initial conditions\ni_L=i_REF*sin(theta)*0.1;\n%i_L"
+"out/Vin_rms)*sqrt(2);\n\n%initial conditions\ni_L=i_REF*sin(theta)*0.9;\n%i_L"
 "=0;\ni_B=0;\nVin=Vin_pk*sin(theta);\n\n%hermal description\nRth_air = 100;   "
 "      % Case-to-ambient,forced ventilation (K/W)\nRth_pcb = 3.8;\t       % Ca"
 "se-to-board (K/W)\nRth_pcb_air = 2.2;      % Board-to-ambient , forced ventil"
@@ -84,8 +84,8 @@ Plecs {
   IncompatibleInitialConditionMsg "2"
   Schematic {
     Location      [0, 0; 1860, 969]
-    ZoomFactor    1.10696
-    SliderPosition [-1, 0]
+    ZoomFactor    0.967313
+    SliderPosition [0, 0]
     ShowBrowser   off
     BrowserWidth  426
     Component {
@@ -1101,7 +1101,7 @@ Plecs {
       Frame         [-15, -30; 15, 30]
       Location      [0, 0; 1860, 991]
       State         "AAAA/wAAAAD9AAAAAgAAAAEAAAC0AAADZvwCAAAAA/sAAAAQAFoAbwBvA"
-"G0AQQByAGUAYQAAAAAyAAADwAAAAH4A////+wAAABQAUwBhAHYAZQBkAFYAaQBlAHcAcwAAAAAA//"
+"G0AQQByAGUAYQAAAAAyAAADwAAAAFYA////+wAAABQAUwBhAHYAZQBkAFYAaQBlAHcAcwAAAAAA//"
 "///wAAAGAA////+wAAAAwAVAByAGEAYwBlAHMAAAAAMgAAA2YAAABgAP///wAAAAMAAAdEAAAAVPw"
 "BAAAAAfsAAAAUAEQAYQB0AGEAVwBpAGQAZwBlAHQBAAAAAAAAB0QAAABEAP///wAAB0QAAANmAAAA"
 "BAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAEAAAAOAFQAbwBvAGwAQgBhAHIBAAAAAP////8AAAAAA"
@@ -1110,21 +1110,27 @@ Plecs {
       HeaderState   "{\"DefaultSecSize\":0,\"FirstSecSize\":315,\"Labels\":[\""
 "Delta\"],\"VisualIdxs\":[3]}"
       PlotPalettes  "AAAAAQAAAAgAAAABAAAACAAAAAEC//8u4P//zMwAAAAAAAEC//8AAP///"
-"/8AAAAAAAEC//9PsP////8AAAAAAAEC//8SwP////8AAAAAAAEC//91MP////8AAAAAAAEC//9GUL"
+"/8AAAAAAAEC//9PsP////8AAAAAAAEB/////wAAAAAAAAAAAAEC//91MP////8AAAAAAAEC//9GUL"
 "//zMwAAAAAAAEC//8u4P//zMwAAAAAAAEC//8AAP////8AAAAAAAgAAAABAAAAAAEAAAAAAQAAAAA"
-"BAAAAAAEAAAAAAQAAAAABAAAAAAEAAAAACAAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAB"
+"BAQAAAAEAAAAAAQAAAAABAAAAAAEAAAAACAAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAB"
 "AAAAAQAAAAEAAAABAAAAAQAAAAEAAAADAAAAAQAAAAEAAAAIAAAAAQAAAAABAAAAAAEAAAAAAQAAA"
 "AABAAAAAAEAAAAAAQEAAAABAAAAAAgAAAABP/AAAAAAAAAAAAABP/AAAAAAAAAAAAABP/AAAAAAAA"
 "AAAAABP/AAAAAAAAAAAAABP/AAAAAAAAAAAAABP/AAAAAAAAAAAAABQAgAAAAAAAAAAAABP/AAAAA"
 "AAAAAAAAIAAAAAQAAAAABAAAAAAEAAAAAAQAAAAABAAAAAAEAAAAAAQEAAAABAAAAAAAAAAAAAAAA"
-"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
-"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
-"AA"
+"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIA"
+"AAAAQAAAAgAAAABAv//LuD//8zMAAAAAAABAv//AAD/////AAAAAAABAf////+qqgAAAAAAAAABAv"
+"//EsD/////AAAAAAABAf//AAD/////AAAAAAABAv//RlC//8zMAAAAAAABAv//LuD//8zMAAAAAAA"
+"BAv//AAD/////AAAAAAAIAAAAAQAAAAABAAAAAAEBAAAAAQAAAAABAQAAAAEAAAAAAQAAAAABAAAA"
+"AAgAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAA"
+"QAAAAEAAAABAAAACAAAAAEAAAAAAQAAAAABAAAAAAEAAAAAAQAAAAABAAAAAAEAAAAAAQAAAAAIAA"
+"AAAT/wAAAAAAAAAAAAAT/wAAAAAAAAAAAAAT/wAAAAAAAAAAAAAT/wAAAAAAAAAAAAAT/wAAAAAAA"
+"AAAAAAT/wAAAAAAAAAAAAAT/wAAAAAAAAAAAAAT/wAAAAAAAAAAAACAAAAAEAAAAAAQAAAAABAAAA"
+"AAEAAAAAAQAAAAABAAAAAAEAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
       Axes          "5"
       TimeRange     "0"
       ScrollingMode "2"
       SingleTimeAxis "0"
-      Open          "1"
+      Open          "0"
       Ts            "-1"
       SampleLimit   "0"
       XAxisLabel    "Time / s"
@@ -1159,7 +1165,7 @@ Plecs {
         Signals       {}
         SignalTypes   [ ]
         Untangle      0
-        KeepBaseline  on
+        KeepBaseline  off
         BaselineValue -50
       }
       Axis {
@@ -1256,7 +1262,17 @@ Plecs {
         Signals       {"FET voltage (V)"}
       }
       Probe {
+        Component     "FET1H"
+        Path          ""
+        Signals       {"FET voltage (V)"}
+      }
+      Probe {
         Component     "FET2L"
+        Path          ""
+        Signals       {"FET voltage (V)"}
+      }
+      Probe {
+        Component     "FET2H"
         Path          ""
         Signals       {"FET voltage (V)"}
       }
@@ -1267,16 +1283,6 @@ Plecs {
       }
       Probe {
         Component     "FET3H"
-        Path          ""
-        Signals       {"FET voltage (V)"}
-      }
-      Probe {
-        Component     "FET2H"
-        Path          ""
-        Signals       {"FET voltage (V)"}
-      }
-      Probe {
-        Component     "FET1H"
         Path          ""
         Signals       {"FET voltage (V)"}
       }
@@ -1295,7 +1301,17 @@ Plecs {
         Signals       {"FET current (A) (per paralleled device)"}
       }
       Probe {
+        Component     "FET1H"
+        Path          ""
+        Signals       {"FET current (A) (per paralleled device)"}
+      }
+      Probe {
         Component     "FET2L"
+        Path          ""
+        Signals       {"FET current (A) (per paralleled device)"}
+      }
+      Probe {
+        Component     "FET2H"
         Path          ""
         Signals       {"FET current (A) (per paralleled device)"}
       }
@@ -1306,16 +1322,6 @@ Plecs {
       }
       Probe {
         Component     "FET3H"
-        Path          ""
-        Signals       {"FET current (A) (per paralleled device)"}
-      }
-      Probe {
-        Component     "FET2H"
-        Path          ""
-        Signals       {"FET current (A) (per paralleled device)"}
-      }
-      Probe {
-        Component     "FET1H"
         Path          ""
         Signals       {"FET current (A) (per paralleled device)"}
       }
@@ -11438,7 +11444,7 @@ Plecs {
       TimeRange     "0"
       ScrollingMode "2"
       SingleTimeAxis "1"
-      Open          "0"
+      Open          "1"
       Ts            "-1"
       SampleLimit   "0"
       XAxisLabel    "Time / s"
@@ -11655,9 +11661,9 @@ Plecs {
         Direction     left
       }
       Schematic {
-        Location      [0, 0; 1280, 679]
+        Location      [0, 0; 1300, 699]
         ZoomFactor    1.34475
-        SliderPosition [-1, 165]
+        SliderPosition [408, 165]
         ShowBrowser   off
         BrowserWidth  100
         Component {
@@ -25939,11 +25945,10 @@ Plecs {
       Type          Capacitor
       Name          "CL1"
       Show          off
-      Position      [790, 410]
+      Position      [790, 425]
       Direction     down
       Flipped       on
       LabelPosition east
-      CommentOut    DisabledOpenCircuit
       Parameter {
         Variable      "C"
         Value         "1e-9"
@@ -25979,7 +25984,7 @@ Plecs {
       Type          Capacitor
       Name          "CH1"
       Show          off
-      Position      [790, 130]
+      Position      [790, 120]
       Direction     down
       Flipped       on
       LabelPosition east
@@ -26052,6 +26057,20 @@ Plecs {
       Parameter {
         Variable      "v_init"
         Value         "66.6666"
+        Show          off
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R9"
+      Show          on
+      Position      [790, 390]
+      Direction     up
+      Flipped       off
+      LabelPosition east
+      Parameter {
+        Variable      "R"
+        Value         "1e-3"
         Show          off
       }
     }
@@ -26227,7 +26246,7 @@ Plecs {
           DstTerminal   2
         }
         Branch {
-          DstComponent  "CL1"
+          DstComponent  "R9"
           DstTerminal   1
         }
         Branch {
@@ -27036,6 +27055,13 @@ Plecs {
       Points        [495, 825; 495, 780]
       DstComponent  "Scope1"
       DstTerminal   3
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R9"
+      SrcTerminal   2
+      DstComponent  "CL1"
+      DstTerminal   1
     }
   }
 }

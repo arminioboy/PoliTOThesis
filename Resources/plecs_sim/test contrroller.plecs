@@ -73,7 +73,7 @@ Plecs {
   Schematic {
     Location      [0, 0; 1860, 969]
     ZoomFactor    1.57991
-    SliderPosition [0, 289]
+    SliderPosition [0, -1]
     ShowBrowser   off
     BrowserWidth  100
     Component {
@@ -1622,7 +1622,7 @@ Plecs {
       }
       Parameter {
         Variable      "Animate"
-        Value         "2"
+        Value         "1"
         Show          off
       }
       FSM {
