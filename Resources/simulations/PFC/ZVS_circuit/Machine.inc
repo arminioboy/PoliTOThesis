@@ -1,54 +1,20 @@
 *====================================================================
-* Machine.inc
-*====================================================================
-* EVENT-BASED 3-PHASE / 6-FET CONTROLLER
-*
-* ARCHITECTURE
-*     Event based. No predefined switching frequency.
-*
-* CURRENT REFERENCE / EVENTS
-*     REF_EVT = ISENSE crossing upward through IREF
-*     ZVS_EVT = ISENSE crossing downward through I_ZVS
-*
-* OPERATING REGIONS
-*     R0 = 0 L-FET ON  (H-region)
-*     R1 = 1 L-FET ON  {L1, L2, L3}
-*     R2 = 2 L-FET ON  {L12, L23, L31}
-*     R3 = 3 L-FET ON  {L123}
-*
-* PHASE INDEX
-*     phase 1 -> phase 2 -> phase 3 -> phase 1 -> ...
-*
-* IMPORTANT
-*     The phase index is independent of the number of L-FETs ON.
-*     Therefore the same electrical R3 output pattern (all L ON)
-*     exists in three internal states: L123_P1, L123_P2, L123_P3.
-*     These states determine which phase is commutated on the next REF
-*     event, preserving the 1 -> 2 -> 3 phase progression.
-*
-* RESET
-*     1L + 2L + 3L ON
-*     Initial phase = 1
-*
-* GATE DRIVE
-*     Internal OUTxH/L are 0/5 V logic/power gate commands.
-*     The external schematic gate networks provide the gate-current
-*     limiting / asymmetric turn-on-turn-off resistance paths.
-*
-*====================================================================
-
-
-*====================================================================
 * PARAMETERS
+*
+* RSENSE: current sensor impedance
+* I_ZVS: zvs current thresold, currently does not work for negatives currents
+* I_REF: is an outside signal it is not included in the machine
+* TDT: dead-time
+* T_RISE: emulates gate driver behavior(6.5n original)
+* T_FALL: emulates gate driver behavior(4.2n original)
+* T_EVENT: time duration of each event pulse
 *====================================================================
 
 .param RSENSE=1m
-.param I_ZVS=1u
-.param TDT=17n
-.param T_RISE=6.5n
+.param TDT=30n
+.param T_RISE=6.5n  
 .param T_FALL=4.5n
 .param T_EVENT=2n
-.param T_ARM=100n
 
 
 *====================================================================
@@ -59,136 +25,54 @@ B_ISENSE ISENSE 0 V=V(CS_P,CS_N)/RSENSE
 
 
 *====================================================================
-* ZVS THRESHOLD DISPLAY
-*
-* ZVS_SIG is only a display node.
-* The real comparator is B_ZVS_CMP below.
-*====================================================================
-
-B_ZVS_DISPLAY ZVS_SIG 0 V={I_ZVS}
-
-
-*====================================================================
-* REF COMPARATOR
-*
-* IREF = V(VREF)
-*
-* Therefore:
-*     1 V = 1 A
-*
-* REF_CMP = 1 when:
-*     ISENSE > IREF
-*
-* Its rising edge is the required upward crossing of ISENSE through
-* the instantaneous current reference IREF.
+* REF EVENT GENERATOR
 *====================================================================
 
 B_REF_CMP REF_CMP 0 V=if(V(ISENSE)>V(VREF),1,0)
-
-
-*====================================================================
-* ZVS COMPARATOR
-*
-* ZVS_CMP = 1 when:
-*     ISENSE < I_ZVS
-*
-* Its rising edge corresponds to ISENSE crossing downward through
-* I_ZVS.
-*====================================================================
-
-B_ZVS_CMP ZVS_CMP 0 V=if(V(ISENSE)<{I_ZVS},1,0)
-
-
-*====================================================================
-* REF EVENT GENERATOR
-*
-* Generates a finite positive pulse only at a LOW->HIGH transition
-* of REF_CMP.
-*
-* The initial comparator condition is ignored before T_ARM.
-*====================================================================
-
-B_REF_EVT REF_EVT 0 V=if(time>{T_ARM}&V(REF_CMP)>0.5&delay(V(REF_CMP),{T_EVENT})<0.5,1,0)
+B_REF_EVT REF_EVT 0 V=if(V(REF_CMP)>0.5&delay(V(REF_CMP),{T_EVENT})<0.5,1,0)
 
 
 *====================================================================
 * ZVS EVENT GENERATOR
-*
-* Generates a finite positive pulse only at a LOW->HIGH transition
-* of ZVS_CMP.
-*
-* The initial comparator condition is ignored before T_ARM.
 *====================================================================
 
-B_ZVS_EVT ZVS_EVT 0 V=if(time>{T_ARM}&V(ZVS_CMP)>0.5&delay(V(ZVS_CMP),{T_EVENT})<0.5,1,0)
+B_ZVS_CMP ZVS_CMP 0 V=if(V(ISENSE)<V(I_ZVS),1,0)
+B_ZVS_EVT ZVS_EVT 0 V=if(V(ZVS_CMP)>0.5&delay(V(ZVS_CMP),{T_EVENT})<0.5,1,0)
 
 
 *====================================================================
 * STATE MACHINE
-*====================================================================
-*
-* The machine has two logical coordinates:
-*
-*     1) OPERATING REGION = number of L-FETs that are ON
-*
-*        R0 : 0 L-FET ON   -> H1/H2/H3
-*        R1 : 1 L-FET ON   -> L1/L2/L3
-*        R2 : 2 L-FET ON   -> L12/L23/L31
-*        R3 : 3 L-FET ON   -> L123_P1/L123_P2/L123_P3
-*
-*     2) PHASE = 1, 2, 3
-*
-*        The phase advances cyclically 1 -> 2 -> 3 -> 1.
-*
-* ZVS increases the number of L-FETs ON while keeping the same phase:
-*
-*     H1 -> L1 -> L12 -> L123_P1
-*     H2 -> L2 -> L23 -> L123_P2
-*     H3 -> L3 -> L31 -> L123_P3
-*
-* REF decreases the number of L-FETs ON and advances the phase:
-*
-*     H1  -> H2  -> H3  -> H1
-*     L1  -> H2  -> H3  -> H1
-*     L12 -> L2  -> H3  -> H1  (through the corresponding path)
-*     L23 -> L3  -> H1
-*     L31 -> L1  -> H2
-*
-* In R3, all L-FETs have identical electrical state, so the phase is
-* stored explicitly in three internal states:
-*
-*     L123_P1 --REF--> L23  (remove 1L, turn 1H ON)
-*     L123_P2 --REF--> L31  (remove 2L, turn 2H ON)
-*     L123_P3 --REF--> L12  (remove 3L, turn 3H ON)
-*
-* This is what makes the phase progression explicit also in the
-* three-L-FET operating region.
-*
-* Every event transition first enters a WAIT state.  The destination
-* output pattern is already requested in the WAIT state; the 17 ns
-* complementary dead-time is enforced by the driver stage below.
+* all states are explicitly delcared to make the machine progresion reliable
 *====================================================================
 
 .machine 200p
 
 
 *====================================================================
-* FUNCTIONAL STATES
+* PERFORM SWITCHING STATES
 *====================================================================
 *
-* 0   RESET_ALL_L   = R3, phase 1 (startup state)
+* 0   RESET_ALL_L   = R3, phase 1 (reset)
+*
+* 0L FET conducting, 3 phases
 *
 * R0:  1 H1          = phase 1
 *      2 H2          = phase 2
 *      3 H3          = phase 3
 *
+* 1L FET conducting, 3 phases
+*
 * R1:  4 L1          = phase 1
 *      5 L2          = phase 2
 *      6 L3          = phase 3
 *
+* 2L FET conducting, 3 phases
+*
 * R2:  7 L12         = phase 1
 *      8 L23         = phase 2
 *      9 L31         = phase 3
+*
+* 3L FET conducting, 3 phases
 *
 * R3: 10 L123_P1     = phase 1
 *     11 L123_P2     = phase 2
@@ -275,38 +159,43 @@ B_ZVS_EVT ZVS_EVT 0 V=if(time>{T_ARM}&V(ZVS_CMP)>0.5&delay(V(ZVS_CMP),{T_EVENT})
 .state W_L123_P2_REF 40
 .state W_L123_P3_REF 41
 
+*====================================================================
+* for all the successive states (an example for H1)
+
+* if a REF event is reached another H-FET should be turned on
+* if a ZVS event is reached another L_FET should be turned on
+
+* 21  H1         --REF--> H2
+* 22  H1         --ZVS--> L1
+
+* a "sequencer" is created that stacks the FET to be turned on
+* if a ZVS event is reached one H-FET is swapped with its L-FET counterpart
+* if a REF event is reached one L-FET is swapped with its H-FET counterpart
+* the sequencer proceeds "autoamtiaclly" with the events , doing so the 3 phases proceed.
+
+* this ensures that if 2 successive REF or ZVS events are reached, the machine does not violate the swithing sequence, it goes from 1-L to 2-L to 3-L (and vice versa)regions automatically
+* this is usefull during the level change (Vin>133V, Vin>266V) since the machine should transistion from 3-L(0<Vin<133V) to 2-L (133V<Vin<266V) 
+
+* T_EVENT dictates the time duration of the transition state, after which, wait for antoher event
+
+* event occured perfrom the transition
+*	.rule H1 W_H1_REF V(REF_EVT)>0.5 	REF event reached H2 should be turned on
+*	.rule H1 W_H1_ZVS V(ZVS_EVT)>0.5 	ZVS event reached L1 should be turned on
+*
+* transition already performed 
+*	.rule W_H1_REF H2 V(REF_EVT)<0.5 	REF event reached send machine to new state H2
+*	.rule W_H1_ZVS L1 V(ZVS_EVT)<0.5	ZVS event reached send machine to new state L1
+
 
 *====================================================================
 * RESET
-*====================================================================
-*
-* Electrical pattern:
-*     1L + 2L + 3L ON
-*     all H-FETs OFF
-*
-* Internal phase = 1.
-*
-* Only REF can leave the reset state.
-*
-* First REF commutates phase 1:
-*     1L OFF
-*     1H ON
-*     RESET_ALL_L -> L23
-*
 *====================================================================
 
 .rule RESET_ALL_L W_RESET_REF V(REF_EVT)>0.5
 .rule W_RESET_REF L23 V(REF_EVT)<0.5
 
-
 *====================================================================
-* REGION R0 : 0 L-FET ON
-*
-* H1/H2/H3 have the same electrical gate pattern:
-*     1H + 2H + 3H ON
-*     1L + 2L + 3L OFF
-*
-* Their internal state stores the phase index.
+* R0 : 0 L-FET ON
 *====================================================================
 
 *------------------------------
@@ -340,25 +229,7 @@ B_ZVS_EVT ZVS_EVT 0 V=if(time>{T_ARM}&V(ZVS_CMP)>0.5&delay(V(ZVS_CMP),{T_EVENT})
 
 
 *====================================================================
-* REGION R1 : EXACTLY 1 L-FET ON
-*
-* State/output patterns:
-*
-*     L1 : 1L ON, 1H OFF, 2H ON, 3H ON
-*     L2 : 2L ON, 2H OFF, 1H ON, 3H ON
-*     L3 : 3L ON, 3H OFF, 1H ON, 2H ON
-*
-* Thus every Hx/Lx pair remains complementary.
-*
-* ZVS increases the region while preserving phase:
-*     L1 -> L12
-*     L2 -> L23
-*     L3 -> L31
-*
-* REF returns to R0 and advances phase:
-*     L1 -> H2
-*     L2 -> H3
-*     L3 -> H1
+* R1 : 1 L-FET ON
 *====================================================================
 
 *------------------------------
@@ -392,19 +263,7 @@ B_ZVS_EVT ZVS_EVT 0 V=if(time>{T_ARM}&V(ZVS_CMP)>0.5&delay(V(ZVS_CMP),{T_EVENT})
 
 
 *====================================================================
-* REGION R2 : EXACTLY 2 L-FET ON
-*
-* State/output patterns:
-*
-*     L12 : 1L + 2L ON, 1H + 2H OFF, 3H ON
-*     L23 : 2L + 3L ON, 2H + 3H OFF, 1H ON
-*     L31 : 3L + 1L ON, 3H + 1H OFF, 2H ON
-*
-* Phase sequence:
-*     L12 (phase 1) -> L23 (phase 2) -> L31 (phase 3) -> L12
-*
-* ZVS increases to R3 without changing the phase index.
-* REF decreases to R1 and advances the phase index.
+* R2 : 2 L-FET ON
 *====================================================================
 
 *------------------------------
@@ -438,24 +297,7 @@ B_ZVS_EVT ZVS_EVT 0 V=if(time>{T_ARM}&V(ZVS_CMP)>0.5&delay(V(ZVS_CMP),{T_EVENT})
 
 
 *====================================================================
-* REGION R3 : ALL 3 L-FETs ON
-*
-* Electrical output pattern is identical for the three internal phase
-* states:
-*
-*     1L + 2L + 3L ON
-*     1H + 2H + 3H OFF
-*
-* The internal state nevertheless stores the phase to be commutated by
-* the next REF event.  This prevents the controller from always
-* removing 1L first and thereby losing the 1 -> 2 -> 3 phase advance.
-*
-*     L123_P1 --REF--> L23   (remove 1L, turn 1H ON)
-*     L123_P2 --REF--> L31   (remove 2L, turn 2H ON)
-*     L123_P3 --REF--> L12   (remove 3L, turn 3H ON)
-*
-* There is no ZVS transition in R3 because all three L-FETs are
-* already ON.
+* R3 : 3 L-FETs ON
 *====================================================================
 
 *------------------------------
@@ -483,129 +325,59 @@ B_ZVS_EVT ZVS_EVT 0 V=if(time>{T_ARM}&V(ZVS_CMP)>0.5&delay(V(ZVS_CMP),{T_EVENT})
 
 
 *====================================================================
-* OUTPUT DECODE
-*
-* Each output is derived from the electrical state that belongs to the
-* current functional state or to the destination of the active WAIT
-* state.
-*
-* Hx/Lx complementarity is therefore guaranteed by construction:
-*
-*     H1 ON <=> 1L OFF
-*     H2 ON <=> 2L OFF
-*     H3 ON <=> 3L OFF
-*
-* The three L-FET operating regions are therefore explicit in the
-* decoder:
-*
-*     R1 = exactly one L output active
-*     R2 = exactly two L outputs active
-*     R3 = all three L outputs active
-*
+* OUTPUT DECODER
 *====================================================================
 
-
-*====================================================================
+*------------------------------
 * 1L
-*
-* ON in R3, L1, L12 and L31, plus WAIT states whose destination
-* contains 1L.
-*====================================================================
+*------------------------------
 
 .output (REQ1L) state==0|state==4|state==7|state==9|state==10|state==11|state==12|state==22|state==28|state==32|state==34|state==36|state==37|state==38|state==40|state==41
 
-
-*====================================================================
+*------------------------------
 * 1H
-*
-* ON in all H states and in states where 1L is OFF, including the
-* complementary positions of L2/L3/L23 and the relevant WAIT states.
-*====================================================================
+*------------------------------
 
 .output (REQ1H) state==1|state==2|state==3|state==5|state==6|state==8|state==20|state==21|state==23|state==24|state==25|state==26|state==27|state==29|state==30|state==31|state==33|state==35|state==39
 
 
-*====================================================================
+*------------------------------
 * 2L
-*====================================================================
+*------------------------------
 
 .output (REQ2L) state==0|state==5|state==7|state==8|state==10|state==11|state==12|state==20|state==24|state==28|state==30|state==33|state==34|state==36|state==38|state==39|state==41
 
 
-*====================================================================
+*------------------------------
 * 2H
-*
-* ON in all H states and in the complementary positions of L1/L3/L31.
-*====================================================================
+*------------------------------
 
 .output (REQ2H) state==1|state==2|state==3|state==4|state==6|state==9|state==21|state==22|state==23|state==25|state==26|state==27|state==29|state==31|state==32|state==35|state==37|state==40
 
 
-*====================================================================
+*------------------------------
 * 3L
-*====================================================================
+*------------------------------
 
 .output (REQ3L) state==0|state==6|state==8|state==9|state==10|state==11|state==12|state==20|state==26|state==30|state==32|state==34|state==35|state==36|state==38|state==39|state==40
 
 
-*====================================================================
+*------------------------------
 * 3H
-*
-* ON in all H states and in the complementary positions of L1/L2/L12.
-*====================================================================
+*------------------------------
 
 .output (REQ3H) state==1|state==2|state==3|state==4|state==5|state==7|state==21|state==22|state==23|state==24|state==25|state==27|state==28|state==29|state==31|state==33|state==37|state==41
 
 
 *====================================================================
-* EXPLICIT OPERATING-REGION READOUTS
-*
-* These nodes are diagnostic signals and do not participate in the
-* control loop. They make the three L-FET operating regions directly
-* observable in LTspice:
-*
-*     REGION_R1 = exactly 1 L-FET ON
-*     REGION_R2 = exactly 2 L-FETs ON
-*     REGION_R3 = all 3 L-FETs ON
-*
-* A separate R0_H node identifies the all-H state.
-*====================================================================
-
-.output (R0_H) state==1|state==2|state==3|state==21|state==23|state==25|state==27|state==29|state==31
-.output (REGION_R1) state==4|state==5|state==6|state==22|state==24|state==26|state==33|state==35|state==37
-.output (REGION_R2) state==7|state==8|state==9|state==28|state==30|state==32|state==39|state==40|state==41
-.output (REGION_R3) state==0|state==10|state==11|state==12|state==34|state==36|state==38
-
-
-*====================================================================
-* EXPLICIT PHASE READOUTS
-*
-* PHASE_n indicates the phase carried by the current functional state
-* or its WAIT-state destination.
-*
-*     PHASE_1 -> L1/L12/L123_P1/H1 path
-*     PHASE_2 -> L2/L23/L123_P2/H2 path
-*     PHASE_3 -> L3/L31/L123_P3/H3 path
-*====================================================================
-
-.output (PHASE_1) state==0|state==1|state==4|state==7|state==10|state==22|state==25|state==28|state==31|state==34|state==37|state==41
-.output (PHASE_2) state==2|state==5|state==8|state==11|state==20|state==21|state==24|state==27|state==30|state==33|state==36|state==39
-.output (PHASE_3) state==3|state==6|state==9|state==12|state==23|state==26|state==29|state==32|state==35|state==38|state==40
-
-
-*====================================================================
-* MACHINE STATE READOUT
+* MACHINE STATE READOUT (1mA output)
 *====================================================================
 
 .output (MACHINE_STATE) state
 
 .endmach
 *====================================================================
-* MACHINE OUTPUT READOUT
-*
-* Each .output is implemented as a current source by LTspice, so the
-* resistors below provide the required readout impedances and make the
-* machine signals directly plottable as voltages.
+* MACHINE OUTPUT READOUT (1V for logic high)
 *====================================================================
 
 RREQ1L REQ1L 0 1k
@@ -615,27 +387,11 @@ RREQ2H REQ2H 0 1k
 RREQ3L REQ3L 0 1k
 RREQ3H REQ3H 0 1k
 
-RR0_H R0_H 0 1k
-RREGION_R1 REGION_R1 0 1k
-RREGION_R2 REGION_R2 0 1k
-RREGION_R3 REGION_R3 0 1k
-
-RPHASE_1 PHASE_1 0 1k
-RPHASE_2 PHASE_2 0 1k
-RPHASE_3 PHASE_3 0 1k
-
 RMACHINE_STATE MACHINE_STATE 0 1k
 
 
 *====================================================================
-* DEAD-TIME / COMPLEMENTARY INTERLOCK
-*
-* 17 ns between the turn-off request of one device and the turn-on
-* request of its complementary device.
-*
-* Because the decoder itself never requests Hx and Lx simultaneously
-* in a valid functional pattern, these equations implement the actual
-* non-overlap interval during each commutation.
+* DEAD-TIME
 *====================================================================
 
 B_DRV1H DRV1H 0 V=if(V(REQ1H)>0.5&delay(V(REQ1L),{TDT})<0.5,1,0)
@@ -647,30 +403,34 @@ B_DRV2L DRV2L 0 V=if(V(REQ2L)>0.5&delay(V(REQ2H),{TDT})<0.5,1,0)
 B_DRV3H DRV3H 0 V=if(V(REQ3H)>0.5&delay(V(REQ3L),{TDT})<0.5,1,0)
 B_DRV3L DRV3L 0 V=if(V(REQ3L)>0.5&delay(V(REQ3H),{TDT})<0.5,1,0)
 
-
 *====================================================================
-* 5 V GATE BUFFER
-*
-* EPC2304 requires 5 V VGS.
+* GATE DRIVERS SIGNAL READOUT (1V for logic high)
 *====================================================================
 
-A1H DRV1H 0 0 0 0 0 OUT1H 0 BUF Vhigh=5 Vlow=0 Ref=0.5 Trise={T_RISE} Tfall={T_FALL}
-A1L DRV1L 0 0 0 0 0 OUT1L 0 BUF Vhigh=5 Vlow=0 Ref=0.5 Trise={T_RISE} Tfall={T_FALL}
-
-A2H DRV2H 0 0 0 0 0 OUT2H 0 BUF Vhigh=5 Vlow=0 Ref=0.5 Trise={T_RISE} Tfall={T_FALL}
-A2L DRV2L 0 0 0 0 0 OUT2L 0 BUF Vhigh=5 Vlow=0 Ref=0.5 Trise={T_RISE} Tfall={T_FALL}
-
-A3H DRV3H 0 0 0 0 0 OUT3H 0 BUF Vhigh=5 Vlow=0 Ref=0.5 Trise={T_RISE} Tfall={T_FALL}
-A3L DRV3L 0 0 0 0 0 OUT3L 0 BUF Vhigh=5 Vlow=0 Ref=0.5 Trise={T_RISE} Tfall={T_FALL}
+R1H_DISP DRV1H 0 1k
+R1L_DISP DRV1L 0 1k
+R2H_DISP DRV2H 0 1k
+R2L_DISP DRV2L 0 1k
+R3H_DISP DRV3H 0 1k
+R3L_DISP DRV3L 0 1k
 
 
 *====================================================================
-* FLOATING GATE-SOURCE OUTPUTS
-*
-* These are the logic-to-gate voltage sources referenced to each
-* physical switch source node. The external netlist then connects the
-* corresponding OUTxH/L signals to the asymmetric resistor/diode gate
-* networks used to limit and shape gate current.
+* GATE DRIVERS
+*====================================================================
+
+A1H DRV1H 0 0 0 0 0 OUT1H 0 BUF Vhigh=5.5 Vlow=0 Ref=0.5 Trise={T_RISE} Tfall={T_FALL}
+A1L DRV1L 0 0 0 0 0 OUT1L 0 BUF Vhigh=5.5 Vlow=0 Ref=0.5 Trise={T_RISE} Tfall={T_FALL}
+
+A2H DRV2H 0 0 0 0 0 OUT2H 0 BUF Vhigh=5.5 Vlow=0 Ref=0.5 Trise={T_RISE} Tfall={T_FALL}
+A2L DRV2L 0 0 0 0 0 OUT2L 0 BUF Vhigh=5.5 Vlow=0 Ref=0.5 Trise={T_RISE} Tfall={T_FALL}
+
+A3H DRV3H 0 0 0 0 0 OUT3H 0 BUF Vhigh=5.5 Vlow=0 Ref=0.5 Trise={T_RISE} Tfall={T_FALL}
+A3L DRV3L 0 0 0 0 0 OUT3L 0 BUF Vhigh=5.5 Vlow=0 Ref=0.5 Trise={T_RISE} Tfall={T_FALL}
+
+
+*====================================================================
+* FLOATING GATE DRIVERS
 *====================================================================
 
 BG1H G1H S1H V=V(OUT1H)
@@ -679,10 +439,5 @@ BG1L G1L 0 V=V(OUT1L)
 BG2H G2H S2H V=V(OUT2H)
 BG2L G2L S2L V=V(OUT2L)
 
-BG3H G3H S3H V=V(OUT3H)
+BG3H G3H SWN V=V(OUT3H)
 BG3L G3L S3L V=V(OUT3L)
-
-
-*====================================================================
-* END
-*====================================================================

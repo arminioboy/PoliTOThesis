@@ -3,7 +3,7 @@ Plecs {
   Version       "5.0"
   CircuitModel  "ContStateSpace"
   StartTime     "0.0"
-  TimeSpan      "1e-4"
+  TimeSpan      "20e-3"
   Timeout       ""
   Solver        "auto"
   MaxStep       "1e-3"
@@ -73,15 +73,15 @@ Plecs {
   IncompatibleInitialConditionMsg "2"
   Schematic {
     Location      [0, 0; 1280, 679]
-    ZoomFactor    1.96257
-    SliderPosition [163, -1]
+    ZoomFactor    1.30957
+    SliderPosition [0, 0]
     ShowBrowser   off
     BrowserWidth  100
     Component {
       Type          TriangleGenerator
       Name          "negative_AC"
       Show          on
-      Position      [200, 220]
+      Position      [155, 225]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -97,7 +97,7 @@ Plecs {
       }
       Parameter {
         Variable      "f"
-        Value         "150e3"
+        Value         "420e3"
         Show          off
       }
       Parameter {
@@ -115,7 +115,7 @@ Plecs {
       Type          TriangleGenerator
       Name          "positive_AC"
       Show          on
-      Position      [200, 280]
+      Position      [155, 275]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -131,7 +131,7 @@ Plecs {
       }
       Parameter {
         Variable      "f"
-        Value         "150e3"
+        Value         "420e3"
         Show          off
       }
       Parameter {
@@ -222,7 +222,7 @@ Plecs {
       Type          Constant
       Name          "iREF"
       Show          on
-      Position      [225, 15]
+      Position      [730, 15]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -279,7 +279,7 @@ Plecs {
       TimeRange     "0"
       ScrollingMode "2"
       SingleTimeAxis "1"
-      Open          "0"
+      Open          "1"
       Ts            "-1"
       SampleLimit   "0"
       XAxisLabel    "Time / s"
@@ -364,9 +364,9 @@ Plecs {
       Flipped       off
       LabelPosition south
       Probe {
-        Component     "iREF"
+        Component     "iSWN"
         Path          ""
-        Signals       {"Constant"}
+        Signals       {"Output"}
       }
       Probe {
         Component     "positive_AC"
@@ -378,12 +378,17 @@ Plecs {
         Path          ""
         Signals       {"Constant"}
       }
+      Probe {
+        Component     "iREF"
+        Path          ""
+        Signals       {}
+      }
     }
     Component {
       Type          Constant
       Name          "i_ZVS"
       Show          on
-      Position      [225, 65]
+      Position      [225, 125]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -13259,14 +13264,111 @@ Plecs {
       Probe {
         Component     "CLK"
         Path          "iTCM_controller/CLK_gen"
-        Signals       {"Input 1", "Input 2", "Input 3", "Input 4", "Output"}
+        Signals       {"Output", "Input 1", "Input 2", "Input 3", "Input 4"}
+      }
+    }
+    Component {
+      Type          SineGenerator
+      Name          "Sine Wave"
+      Show          on
+      Position      [45, 120]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Amplitude"
+        Value         "35"
+        Show          off
+      }
+      Parameter {
+        Variable      "Bias"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "Frequency"
+        Value         "50"
+        Show          off
+      }
+      Parameter {
+        Variable      "Phase"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "Units"
+        Value         "3"
+        Show          off
+      }
+    }
+    Component {
+      Type          TriangleGenerator
+      Name          "Triangular Wave"
+      Show          on
+      Position      [45, 185]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Min"
+        Value         "-0.5"
+        Show          off
+      }
+      Parameter {
+        Variable      "Max"
+        Value         "0.5"
+        Show          off
+      }
+      Parameter {
+        Variable      "f"
+        Value         "420e3"
+        Show          off
+      }
+      Parameter {
+        Variable      "DutyCycle"
+        Value         "0.5"
+        Show          off
+      }
+      Parameter {
+        Variable      "Delay"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Sum
+      Name          "iSWN"
+      Show          on
+      Position      [115, 160]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "IconShape"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Inputs"
+        Value         "++"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataType"
+        Value         "11"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataTypeOverflowMode"
+        Value         "1"
+        Show          off
       }
     }
     Connection {
       Type          Signal
       SrcComponent  "negative_AC"
       SrcTerminal   1
-      Points        [220, 245]
+      Points        [220, 225; 220, 245]
       DstComponent  "Switch"
       DstTerminal   3
     }
@@ -13274,17 +13376,9 @@ Plecs {
       Type          Signal
       SrcComponent  "positive_AC"
       SrcTerminal   1
-      Points        [220, 255]
+      Points        [220, 275; 220, 255]
       DstComponent  "Switch"
       DstTerminal   2
-    }
-    Connection {
-      Type          Signal
-      SrcComponent  "Switch"
-      SrcTerminal   1
-      Points        [315, 205; 310, 205]
-      DstComponent  "iTCM_controller"
-      DstTerminal   7
     }
     Connection {
       Type          Signal
@@ -13346,16 +13440,9 @@ Plecs {
       Type          Signal
       SrcComponent  "i_ZVS"
       SrcTerminal   1
+      Points        [305, 125; 305, 65]
       DstComponent  "iTCM_controller"
       DstTerminal   10
-    }
-    Connection {
-      Type          Signal
-      SrcComponent  "iREF"
-      SrcTerminal   1
-      Points        [380, 15]
-      DstComponent  "iTCM_controller"
-      DstTerminal   9
     }
     Connection {
       Type          Signal
@@ -13411,6 +13498,36 @@ Plecs {
       Points        [675, 170; 675, 135]
       DstComponent  "Scope"
       DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Triangular Wave"
+      SrcTerminal   1
+      Points        [85, 185]
+      DstComponent  "iSWN"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "iSWN"
+      SrcTerminal   1
+      DstComponent  "iTCM_controller"
+      DstTerminal   7
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Sine Wave"
+      SrcTerminal   1
+      Points        [85, 120]
+      Branch {
+        DstComponent  "iSWN"
+        DstTerminal   2
+      }
+      Branch {
+        Points        [85, 35]
+        DstComponent  "iTCM_controller"
+        DstTerminal   9
+      }
     }
   }
 }
