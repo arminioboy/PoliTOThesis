@@ -11,7 +11,7 @@
 *====================================================================
 
 .param RSENSE=1m
-.param TDT=30n
+.param TDT=31n
 .param T_RISE=6.5n  
 .param T_FALL=4.5n
 .param T_EVENT=2n
