@@ -3,7 +3,7 @@ Plecs {
   Version       "5.0"
   CircuitModel  "ContStateSpace"
   StartTime     "0"
-  TimeSpan      "0.6"
+  TimeSpan      "0.2"
   Timeout       ""
   Solver        "radau"
   MaxStep       "1e-6"
@@ -29,7 +29,7 @@ Plecs {
   AssertionAction "3"
   FixedPointDatatypeOverride "1"
   InitializationCommands base64 "aWYgfmV4aXN0KCdQb3V0JywndmFyJykKICAgIFBvdXQgP"
-"SA1MDAwOwplbmQKClZvdXQ9NDAwOwpWaW4gPSAyMzAqc3FydCgyKTsgJSBHcmlkIHZvbHRhZ2UgKF"
+"SAzMjAwOwplbmQKClZvdXQ9NDAwOwpWaW4gPSAyMzAqc3FydCgyKTsgJSBHcmlkIHZvbHRhZ2UgKF"
 "YpCkYgPSA1MC4wOyAlIEdyaWQgZnJlcXVlbmN5IChIeikKCmRlYWR0aW1lPTE3ZS05OwolU2xvd19"
 "sZWdfZGVhZHRpbWU9NDAwZS05OwoKJXRoZXJtYWwKJVJ0aF9jaCA9IDAuMTsJCSUgQ2FzZS10by1o"
 "ZWF0c2luayB0aGVybWFsIHJlc2lzdGFuY2UgKFRJTSkgKEsvVykgWzA6MjBdCiVSdGhfaGEgPSAwL"
@@ -65,9 +65,9 @@ Plecs {
 "9uU2lGRVRzID0gMS4zKlRpbml0U2lGRVRzOwolZW5kIHRoZXJtYWwKCgpmcyA9IDE0MGUzOyAlIFN"
 "3aXRjaGluZyBmcmVxdWVuY3kgKEh6KQpOPTQ7JW51bWJlciBvZiBsZXZlbHMKZmw9ZnMqKE4tMSk7"
 "JWluZHVjdG9yIGZyZXF1bmN5Ckl6dnM9LTcuOTQ7JVpWUyBMYiBjdXJyZW50CkxnPTEzLjdlLTY7C"
-"kxiPTIuN2UtNgpmbWF4PTgwMGUzOwpmbWluPTMwMGUzCgpQTExfZXJyb3I9MDslYW1vdW50IG9mIF"
-"BMTCBlcnJvciAowrApClBMTF9qaXR0ZXJfZnJlcT0xOyUgZnJlcXVlbmN5IG9mIHRoaXMgaml0dGV"
-"yIChIeikKUExMX2ppdHRlcl9hbXBsaXR1ZGU9KFBMTF9lcnJvciowLjAyKS8zNjA7"
+"kxiPTIuN2UtNgpmbWF4PTgwMGUzOwpmbWluPTMwMGUzOwoKUExMX2Vycm9yPTA7JWFtb3VudCBvZi"
+"BQTEwgZXJyb3IgKMKwKQpQTExfaml0dGVyX2ZyZXE9MTslIGZyZXF1ZW5jeSBvZiB0aGlzIGppdHR"
+"lciAoSHopClBMTF9qaXR0ZXJfYW1wbGl0dWRlPShQTExfZXJyb3IqMC4wMikvMzYwOw=="
   InitialState  "1"
   SystemState   ""
   JacobianComputation "2"
@@ -113,11 +113,11 @@ Plecs {
     Index         "2"
   }
   Schematic {
-    Location      [0, 0; 1280, 679]
-    ZoomFactor    0.582616
-    SliderPosition [0, 0]
+    Location      [1050, 0; 2910, 969]
+    ZoomFactor    1.3085
+    SliderPosition [-1, 799]
     ShowBrowser   off
-    BrowserWidth  802
+    BrowserWidth  735
     Component {
       Type          ACVoltageSource
       Name          "V_ac"
@@ -146,7 +146,7 @@ Plecs {
       Type          Resistor
       Name          "Load"
       Show          on
-      Position      [1770, 265]
+      Position      [2010, 265]
       Direction     up
       Flipped       off
       LabelPosition east
@@ -3671,7 +3671,7 @@ Plecs {
       Type          MosfetWithDiode
       Name          "S7"
       Show          on
-      Position      [1880, 135]
+      Position      [2120, 135]
       Direction     up
       Flipped       off
       LabelPosition east
@@ -3711,7 +3711,7 @@ Plecs {
       Type          MosfetWithDiode
       Name          "S8"
       Show          on
-      Position      [1880, 400]
+      Position      [2120, 400]
       Direction     up
       Flipped       off
       LabelPosition east
@@ -3970,7 +3970,7 @@ Plecs {
       Type          From
       Name          "From8"
       Show          off
-      Position      [1840, 400]
+      Position      [2080, 400]
       Direction     right
       Flipped       off
       LabelPosition north
@@ -4005,7 +4005,7 @@ Plecs {
       Type          From
       Name          "From9"
       Show          off
-      Position      [1840, 135]
+      Position      [2080, 135]
       Direction     right
       Flipped       off
       LabelPosition north
@@ -7874,7 +7874,7 @@ Plecs {
       Type          Subsystem
       Name          "Bulk_caps_noESL"
       Show          off
-      Position      [1435, 250]
+      Position      [1670, 250]
       Direction     up
       Flipped       off
       LabelPosition north
@@ -10491,7 +10491,7 @@ Plecs {
       Type          Subsystem
       Name          "CF1_noESL"
       Show          off
-      Position      [1385, 250]
+      Position      [1545, 250]
       Direction     down
       Flipped       on
       LabelPosition north
@@ -16075,6 +16075,7 @@ Plecs {
       Direction     right
       Flipped       off
       LabelPosition south
+      CommentOut    DisabledOpenCircuit
       Parameter {
         Variable      "Tag"
         Value         "PWM1H_sig"
@@ -16110,6 +16111,7 @@ Plecs {
       Direction     right
       Flipped       off
       LabelPosition south
+      CommentOut    DisabledOpenCircuit
       Parameter {
         Variable      "Tag"
         Value         "PWM1L_sig"
@@ -16145,6 +16147,7 @@ Plecs {
       Direction     right
       Flipped       off
       LabelPosition south
+      CommentOut    DisabledOpenCircuit
       Parameter {
         Variable      "Tag"
         Value         "PWM2H_sig"
@@ -16180,6 +16183,7 @@ Plecs {
       Direction     right
       Flipped       off
       LabelPosition south
+      CommentOut    DisabledOpenCircuit
       Parameter {
         Variable      "Tag"
         Value         "PWM3H_sig"
@@ -16215,6 +16219,7 @@ Plecs {
       Direction     right
       Flipped       off
       LabelPosition south
+      CommentOut    DisabledOpenCircuit
       Parameter {
         Variable      "Tag"
         Value         "PWM3L_sig"
@@ -16250,6 +16255,7 @@ Plecs {
       Direction     right
       Flipped       off
       LabelPosition south
+      CommentOut    DisabledOpenCircuit
       Parameter {
         Variable      "Tag"
         Value         "PWM2L_sig"
@@ -16285,6 +16291,7 @@ Plecs {
       Direction     up
       Flipped       off
       LabelPosition east
+      CommentOut    DisabledOpenCircuit
       Parameter {
         Variable      "Tag"
         Value         "Vac_sig+"
@@ -16320,6 +16327,7 @@ Plecs {
       Direction     up
       Flipped       off
       LabelPosition east
+      CommentOut    DisabledOpenCircuit
       Parameter {
         Variable      "Tag"
         Value         "Vac_sig-"
@@ -16351,7 +16359,7 @@ Plecs {
       Type          ConfigurableSubsystem
       Name          "Vout_sense"
       Show          on
-      Position      [1585, 250]
+      Position      [1825, 250]
       Direction     up
       Flipped       off
       LabelPosition none
@@ -16944,7 +16952,7 @@ Plecs {
       Type          Goto
       Name          "Goto1"
       Show          off
-      Position      [1720, 240]
+      Position      [1960, 240]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -16983,6 +16991,7 @@ Plecs {
       Direction     right
       Flipped       off
       LabelPosition north
+      CommentOut    DisabledOpenCircuit
       Parameter {
         Variable      "Tag"
         Value         "Vdc"
@@ -34899,9 +34908,9 @@ Plecs {
       MaskIconOpaque off
       MaskIconRotates on
       Schematic {
-        Location      [611, 24; 2319, 695]
-        ZoomFactor    2.24402
-        SliderPosition [-1, 198]
+        Location      [1050, 0; 1750, 967]
+        ZoomFactor    1.71355
+        SliderPosition [0, 0]
         ShowBrowser   off
         BrowserWidth  100
         Component {
@@ -34947,11 +34956,11 @@ Plecs {
           Flipped       off
           LabelPosition south
           Frame         [-15, -15; 15, 15]
-          Location      [0, 0; 1860, 991]
+          Location      [1050, 0; 2910, 991]
           State         "AAAA/wAAAAD9AAAAAgAAAAEAAAB4AAABcfwCAAAAA/sAAAAUAFMAY"
 "QB2AGUAZABWAGkAZQB3AHMAAAAAHAAAAXoAAABgAP////sAAAAQAFoAbwBvAG0AQQByAGUAYQAAAA"
 "AA/////wAAAFYA////+wAAAAwAVAByAGEAYwBlAHMAAAAAHAAAAXEAAABgAP///wAAAAMAAAdEAAA"
-"A6PwBAAAAAfsAAAAUAEQAYQB0AGEAVwBpAGQAZwBlAHQBAAAAAAAAB0QAAABEAP///wAAB0QAAALS"
+"BGPwBAAAAAfsAAAAUAEQAYQB0AGEAVwBpAGQAZwBlAHQBAAAAAAAAB0QAAABEAP///wAAB0QAAAKi"
 "AAAABAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAEAAAAOAFQAbwBvAGwAQgBhAHIBAAAAAP////8AA"
 "AAAAAAAAA=="
           SavedViews    "AAAAAgAAAAEAAAAYAFMAdABlAGEAZAB5ACAAcwB0AGEAdABlP8NGC"
@@ -34972,7 +34981,7 @@ Plecs {
           TimeRange     "0"
           ScrollingMode "2"
           SingleTimeAxis "1"
-          Open          "0"
+          Open          "1"
           Ts            "-1"
           SampleLimit   "0"
           XAxisLabel    "Time / s"
@@ -35023,7 +35032,8 @@ Plecs {
               AutoScale     1
               MinValue      0
               MaxValue      1
-              Signals       {"iAC", "grid_AC", "vSWN", "EMI_out", "AC_sig"}
+              Signals       {"iAC", "i_Lb", "v_Lb", "iSWN", "v_AC", "vSWN", "V"
+"_EMI", "v_AC"}
               Untangle      0
               KeepBaseline  off
               BaselineValue 0
@@ -37004,6 +37014,7 @@ Plecs {
       Direction     up
       Flipped       off
       LabelPosition south
+      CommentOut    DisabledOpenCircuit
       Frame         [-75, -80; 75, 80]
       SampleTime    "-1"
       CodeGenDiscretizationMethod "2"
@@ -37082,9 +37093,9 @@ Plecs {
         Direction     left
       }
       Schematic {
-        Location      [0, 0; 1860, 969]
-        ZoomFactor    1.33645
-        SliderPosition [0, 0]
+        Location      [0, 0; 700, 1079]
+        ZoomFactor    0.779278
+        SliderPosition [214, 0]
         ShowBrowser   off
         BrowserWidth  100
         Component {
@@ -40088,7 +40099,7 @@ Plecs {
           Type          Goto
           Name          "Goto4"
           Show          off
-          Position      [935, 60]
+          Position      [975, 60]
           Direction     right
           Flipped       off
           LabelPosition north
@@ -40231,8 +40242,8 @@ Plecs {
             Direction     left
           }
           Schematic {
-            Location      [60, 55; 1920, 1024]
-            ZoomFactor    2.01035
+            Location      [0, 55; 1048, 1024]
+            ZoomFactor    1.02435
             SliderPosition [0, 0]
             ShowBrowser   off
             BrowserWidth  100
@@ -41471,6 +41482,7 @@ Plecs {
       Direction     right
       Flipped       off
       LabelPosition north
+      CommentOut    DisabledOpenCircuit
       Parameter {
         Variable      "Tag"
         Value         "Vac_sense"
@@ -41506,6 +41518,7 @@ Plecs {
       Direction     right
       Flipped       off
       LabelPosition north
+      CommentOut    DisabledOpenCircuit
       Parameter {
         Variable      "Tag"
         Value         "Vac_pol"
@@ -41541,6 +41554,7 @@ Plecs {
       Direction     right
       Flipped       off
       LabelPosition north
+      CommentOut    DisabledOpenCircuit
       Parameter {
         Variable      "Tag"
         Value         "iAC_sense"
@@ -42102,7 +42116,7 @@ Plecs {
       Type          HeatSink
       Name          "Heat Sink"
       Show          off
-      Position      [1890, 400]
+      Position      [2130, 400]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -42132,7 +42146,7 @@ Plecs {
       Type          HeatSink
       Name          "Heat Sink1"
       Show          off
-      Position      [1890, 135]
+      Position      [2130, 135]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -42162,7 +42176,7 @@ Plecs {
       Type          ThermalResistor
       Name          "Rth1"
       Show          off
-      Position      [1960, 400]
+      Position      [2200, 400]
       Direction     left
       Flipped       on
       LabelPosition north
@@ -42176,7 +42190,7 @@ Plecs {
       Type          ConstantTemperature
       Name          "T1"
       Show          off
-      Position      [2065, 305]
+      Position      [2305, 305]
       Direction     down
       Flipped       on
       LabelPosition east
@@ -42190,7 +42204,7 @@ Plecs {
       Type          ThermalGround
       Name          "Ground1"
       Show          off
-      Position      [2065, 335]
+      Position      [2305, 335]
       Direction     up
       Flipped       off
       LabelPosition east
@@ -42563,7 +42577,7 @@ Plecs {
         Variable      "device"
         Value         "file:EPC/EPC2304"
         Show          off
-        CustomVariables "struct('RgON', 10, 'RgOFF', 2.2, 'Ron', 0.004)"
+        CustomVariables "struct('RgON', 2.3, 'RgOFF', 1.2, 'Ron', 0.004)"
       }
       Parameter {
         Variable      "num_par"
@@ -42615,7 +42629,7 @@ Plecs {
         Variable      "device"
         Value         "file:EPC/EPC2304"
         Show          off
-        CustomVariables "struct('RgON', 10, 'RgOFF', 2.2, 'Ron', 4e-3)"
+        CustomVariables "struct('RgON', 2.3, 'RgOFF', 1.2, 'Ron', 4e-3)"
       }
       Parameter {
         Variable      "num_par"
@@ -42667,7 +42681,7 @@ Plecs {
         Variable      "device"
         Value         "file:EPC/EPC2304"
         Show          off
-        CustomVariables "struct('RgON', 10, 'RgOFF', 2.2, 'Ron', 4e-3)"
+        CustomVariables "struct('RgON', 2.3, 'RgOFF', 1.2, 'Ron', 4e-3)"
       }
       Parameter {
         Variable      "num_par"
@@ -42719,7 +42733,7 @@ Plecs {
         Variable      "device"
         Value         "file:EPC/EPC2304"
         Show          off
-        CustomVariables "struct('RgON', 10, 'RgOFF', 2.2, 'Ron', 4e-3)"
+        CustomVariables "struct('RgON', 2.3, 'RgOFF', 1.2, 'Ron', 4e-3)"
       }
       Parameter {
         Variable      "num_par"
@@ -42771,7 +42785,7 @@ Plecs {
         Variable      "device"
         Value         "file:EPC/EPC2304"
         Show          off
-        CustomVariables "struct('RgON', 10, 'RgOFF', 2.2, 'Ron', 4e-3)"
+        CustomVariables "struct('RgON', 2.3, 'RgOFF', 1.2, 'Ron', 4e-3)"
       }
       Parameter {
         Variable      "num_par"
@@ -42823,7 +42837,7 @@ Plecs {
         Variable      "device"
         Value         "file:EPC/EPC2304"
         Show          off
-        CustomVariables "struct('RgON', 10, 'RgOFF', 2.2, 'Ron', 4e-3)"
+        CustomVariables "struct('RgON', 2.3, 'RgOFF', 1.2, 'Ron', 4e-3)"
       }
       Parameter {
         Variable      "num_par"
@@ -43076,7 +43090,7 @@ Plecs {
       Type          ThermometerGnd
       Name          "ThmG3"
       Show          off
-      Position      [2075, 420]
+      Position      [2315, 420]
       Direction     up
       Flipped       off
       LabelPosition west
@@ -43085,7 +43099,7 @@ Plecs {
       Type          ThermometerGnd
       Name          "ThmG4"
       Show          off
-      Position      [2115, 155]
+      Position      [2355, 155]
       Direction     up
       Flipped       off
       LabelPosition west
@@ -43094,7 +43108,7 @@ Plecs {
       Type          ThermalResistor
       Name          "Rth2"
       Show          off
-      Position      [1995, 360]
+      Position      [2235, 360]
       Direction     up
       Flipped       on
       LabelPosition east
@@ -43108,7 +43122,7 @@ Plecs {
       Type          ThermalResistor
       Name          "Rth3"
       Show          off
-      Position      [1995, 180]
+      Position      [2235, 180]
       Direction     up
       Flipped       on
       LabelPosition east
@@ -43122,7 +43136,7 @@ Plecs {
       Type          ThermalResistor
       Name          "Rth4"
       Show          off
-      Position      [1960, 135]
+      Position      [2200, 135]
       Direction     left
       Flipped       on
       LabelPosition north
@@ -43155,7 +43169,7 @@ Plecs {
       Type          ThermalCapacitorGnd
       Name          "T_Si_init"
       Show          on
-      Position      [1995, 420]
+      Position      [2235, 420]
       Direction     down
       Flipped       on
       LabelPosition west
@@ -43174,7 +43188,7 @@ Plecs {
       Type          ThermalCapacitorGnd
       Name          "T_Si_init1"
       Show          on
-      Position      [1995, 115]
+      Position      [2235, 115]
       Direction     up
       Flipped       on
       LabelPosition east
@@ -43193,7 +43207,7 @@ Plecs {
       Type          ConfigurableSubsystem
       Name          "Current_sense_circuit1"
       Show          on
-      Position      [1690, 155]
+      Position      [1930, 155]
       Direction     down
       Flipped       on
       LabelPosition none
@@ -44289,7 +44303,7 @@ Plecs {
       Type          Goto
       Name          "Goto13"
       Show          off
-      Position      [1585, 120]
+      Position      [1825, 120]
       Direction     right
       Flipped       on
       LabelPosition south
@@ -44328,6 +44342,7 @@ Plecs {
       Direction     right
       Flipped       off
       LabelPosition north
+      CommentOut    DisabledOpenCircuit
       Parameter {
         Variable      "Tag"
         Value         "Idc"
@@ -45533,34 +45548,1843 @@ Plecs {
         Show          off
       }
     }
+    Component {
+      Type          CScript
+      Name          "iTCM_FSM_AC"
+      Show          on
+      Position      [975, 1095]
+      Direction     up
+      Flipped       off
+      LabelPosition north
+      Parameter {
+        Variable      "DialogGeometry"
+        Value         "[0 0 520 512]"
+        Show          off
+      }
+      Parameter {
+        Variable      "NumInputs"
+        Value         "[1 1 1 1 1 1 1 1 1 1]"
+        Show          off
+      }
+      Parameter {
+        Variable      "NumOutputs"
+        Value         "[1 1 1 1 1 1 39]"
+        Show          off
+      }
+      Parameter {
+        Variable      "NumContStates"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "NumDiscStates"
+        Value         "26"
+        Show          off
+      }
+      Parameter {
+        Variable      "NumZCSignals"
+        Value         "30"
+        Show          off
+      }
+      Parameter {
+        Variable      "DirectFeedthrough"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Ts"
+        Value         "[0,0; -2,0]"
+        Show          off
+      }
+      Parameter {
+        Variable      "TerminalBasedSampleTimes"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Parameters"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "LangStandard"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "GnuExtensions"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "RuntimeCheck"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "HighlightLevel"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "Declarations"
+        Value         base64 "LyogUExFQ1MgQy1TY3JpcHQgLyBDb2RlIGRlY2xhcmF0aW9u"
+"cwogKiBQb3J0LWFjY3VyYXRlIHRyYW5zbGF0aW9uIG9mIE1hY2hpbmVfb3ZlcmxhcF9kdWFsX2Jvd"
+"W5kYXJ5X0FDX3Y0LmluYwogKiBUaGUgbWFpbiBMVHNwaWNlIC5tYWNoaW5lIHRyYW5zaXRpb24gcn"
+"VsZXMgYW5kIC5vdXRwdXQgZGVjb2RlcnMgYXJlIGdlbmVyYXRlZAogKiBmcm9tIHRoZSBhY3R1YWw"
+"gdjQgZmlsZTsgdGhlIDIwMC1zdGF0ZSAubWFjaGluZSBjb3VudGVycyBhcmUgaW50ZWdlcnMgMC4u"
+"LjIwMC4KICogR2F0ZSBvdXRwdXRzIGFyZSBpZGVhbCAwLzEgc3dpdGNoIGNvbW1hbmRzOyBubyBhb"
+"mFsb2cgZ2F0ZS12b2x0YWdlIG1vZGVsaW5nLgogKiBTb3VyY2U6IHVzZXItcHJvdmlkZWQgTWFjaG"
+"luZV9vdmVybGFwX2R1YWxfYm91bmRhcnlfQUNfdjQuaW5jCiAqLwojaW5jbHVkZSA8bWF0aC5oPgo"
+"jaW5jbHVkZSA8ZmxvYXQuaD4KCi8qIFRVTkFCTEUgREVGQVVMVCBQQVJBTUVURVJTIMOiwoDClCBl"
+"ZGl0IGhlcmUuIFVuaXRzIGFyZSBTSS4gKi8KI2RlZmluZSBBQ19FTkFCTEUgKDEpCiNkZWZpbmUgQ"
+"UNfQkxBTktfRU5BQkxFICgxKQojZGVmaW5lIEFDX1pFUk9fViAoMTAuMCkKI2RlZmluZSBXRF9FTk"
+"FCTEUgKDEpCiNkZWZpbmUgVF9XRCAoNWUtNikKI2RlZmluZSBURFQgKDQwZS05KQojZGVmaW5lIFR"
+"fRVZFTlQgKDJlLTkpCiNkZWZpbmUgT0xfRU5BQkxFICgxKQojZGVmaW5lIE9MX1VTRV9WRVEgKDEp"
+"CiNkZWZpbmUgT0xfRU5UUllfQkFORCAoMTIuMCkKI2RlZmluZSBPTF9SRUFSTV9CQU5EICgxNS4wK"
+"QojZGVmaW5lIE9MX0NZQ0xFUyAoODApCiNkZWZpbmUgT0xfRVhJVF9CQU5EICgxMi4wKQojZGVmaW"
+"5lIE9MX0VYSVRfSE9MRCAoNWUtNikKI2RlZmluZSBPTF9FWElUX1NFVFRMRSAoMTIwZS05KQojZGV"
+"maW5lIE9MX0VSUl9NQVggKDEyLjApCiNkZWZpbmUgT0xfR1JJRF9NQVJHSU4gKDMuMCkKI2RlZmlu"
+"ZSBPTF9DVVJSRU5UX01BUkdJTiAoMi4wKQojZGVmaW5lIE9MX0VYSVRfVE1BWCAoKDAuNypUX1dEK"
+"SkKI2RlZmluZSBPTF9NSURUSU1FICgyMDBlLTkpCiNkZWZpbmUgT0xfTUlOX1RJTUUgKDEyMGUtOS"
+"kKI2RlZmluZSBPTF9NQVhfVElNRSAoMmUtNikKI2RlZmluZSBPTF9JX1dBUk4gKDEyMC4wKQojZGV"
+"maW5lIE9MX1NFU1NJT05fV0FSTiAoMWUtMykKI2RlZmluZSBPTDJfRU5BQkxFICgxKQojZGVmaW5l"
+"IE9MMl9VU0VfVkVRICgxKQojZGVmaW5lIE9MMl9FTlRSWV9CQU5EICgxMi4wKQojZGVmaW5lIE9MM"
+"l9SRUFSTV9CQU5EICgxNS4wKQojZGVmaW5lIE9MMl9DWUNMRVMgKDgwKQojZGVmaW5lIE9MMl9FWE"
+"lUX0JBTkQgKDE4LjApCiNkZWZpbmUgT0wyX0VYSVRfSE9MRCAoNWUtNikKI2RlZmluZSBPTDJfRVh"
+"JVF9TRVRUTEUgKDEyMGUtOSkKI2RlZmluZSBPTDJfRVJSX01BWCAoMTIuMCkKI2RlZmluZSBPTDJf"
+"R1JJRF9NQVJHSU4gKDMuMCkKI2RlZmluZSBPTDJfQ1VSUkVOVF9NQVJHSU4gKDIuMCkKI2RlZmluZ"
+"SBPTDJfRVhJVF9UTUFYICgoMC43KlRfV0QpKQojZGVmaW5lIE9MMl9NSURUSU1FICgyMDBlLTkpCi"
+"NkZWZpbmUgT0wyX01JTl9USU1FICgxMjBlLTkpCiNkZWZpbmUgT0wyX01BWF9USU1FICgyZS02KQo"
+"jZGVmaW5lIE9MMl9TRVNTSU9OX1dBUk4gKDFlLTMpCiNkZWZpbmUgTEdfSCAoMTMuN2UtNikKI2Rl"
+"ZmluZSBMQl9IICgyLjdlLTYpCiNkZWZpbmUgVk9fTk9NSU5BTCAoNDAwLjApCiNkZWZpbmUgRlNNX"
+"1BPU1RfVElDSyAoMjAwZS0xMikKI2RlZmluZSBPTF9MRVEgKExHX0gqTEJfSC8oTEdfSCtMQl9IKS"
+"kKI2RlZmluZSBEKGkpIERpc2NTdGF0ZShpKQojZGVmaW5lIEFCUyh4KSBmYWJzKHgpCiNkZWZpbmU"
+"gTUlOKGEsYikgZm1pbigoYSksKGIpKQojZGVmaW5lIE1BWChhLGIpIGZtYXgoKGEpLChiKSkKI2Rl"
+"ZmluZSBEX1NUQVRFIEQoMCkKI2RlZmluZSBEX1NUQVRFX0VOVEVSIEQoMSkKI2RlZmluZSBEX09MX"
+"0NPVU5UIEQoMikKI2RlZmluZSBEX09MMl9DT1VOVCBEKDMpCiNkZWZpbmUgRF9TQUZFMV9VUF9TVE"
+"FSVCBEKDQpCiNkZWZpbmUgRF9TQUZFMV9ETl9TVEFSVCBEKDUpCiNkZWZpbmUgRF9TQUZFMl9VUF9"
+"TVEFSVCBEKDYpCiNkZWZpbmUgRF9TQUZFMl9ETl9TVEFSVCBEKDcpCiNkZWZpbmUgRF9SRUZfQ01Q"
+"X1BSRVYgRCg4KQojZGVmaW5lIERfWlZTX0NNUF9QUkVWIEQoOSkKI2RlZmluZSBEX1JFRl9VTlRJT"
+"CBEKDEwKQojZGVmaW5lIERfWlZTX1VOVElMIEQoMTEpCiNkZWZpbmUgRF9PTF9TRVNTSU9OX1NUQV"
+"JUIEQoMTIpCiNkZWZpbmUgRF9PTDJfU0VTU0lPTl9TVEFSVCBEKDEzKQojZGVmaW5lIERfUFJFVl9"
+"SRVExSCBEKDE0KQojZGVmaW5lIERfUkVRMUhfT05fU1RBUlQgRCgxNSkKI2RlZmluZSBEX1BSRVZf"
+"UkVRMUwgRCgxNikKI2RlZmluZSBEX1JFUTFMX09OX1NUQVJUIEQoMTcpCiNkZWZpbmUgRF9QUkVWX"
+"1JFUTJIIEQoMTgpCiNkZWZpbmUgRF9SRVEySF9PTl9TVEFSVCBEKDE5KQojZGVmaW5lIERfUFJFVl"
+"9SRVEyTCBEKDIwKQojZGVmaW5lIERfUkVRMkxfT05fU1RBUlQgRCgyMSkKI2RlZmluZSBEX1BSRVZ"
+"fUkVRM0ggRCgyMikKI2RlZmluZSBEX1JFUTNIX09OX1NUQVJUIEQoMjMpCiNkZWZpbmUgRF9QUkVW"
+"X1JFUTNMIEQoMjQpCiNkZWZpbmUgRF9SRVEzTF9PTl9TVEFSVCBEKDI1KQojZGVmaW5lIElOX1ZfR"
+"1JJRF9MTiBJbnB1dFNpZ25hbCgwLDApCiNkZWZpbmUgSU5fVl9MMCBJbnB1dFNpZ25hbCgxLDApCi"
+"NkZWZpbmUgSU5fVl9MQzAgSW5wdXRTaWduYWwoMiwwKQojZGVmaW5lIElOX1ZfU1dOMCBJbnB1dFN"
+"pZ25hbCgzLDApCiNkZWZpbmUgSU5fVl9EQyBJbnB1dFNpZ25hbCg0LDApCiNkZWZpbmUgSU5fSV9M"
+"RUcgSW5wdXRTaWduYWwoNSwwKQojZGVmaW5lIElOX0lfUkVGIElucHV0U2lnbmFsKDYsMCkKI2RlZ"
+"mluZSBJTl9JX1pWUyBJbnB1dFNpZ25hbCg3LDApCiNkZWZpbmUgSU5fSV9MRyBJbnB1dFNpZ25hbC"
+"g4LDApCiNkZWZpbmUgSU5fSV9MQiBJbnB1dFNpZ25hbCg5LDApCiNkZWZpbmUgREJHX01BQ0hJTkV"
+"fU1RBVEUgKDApCiNkZWZpbmUgREJHX09MX0NPVU5UICgxKQojZGVmaW5lIERCR19PTDJfQ09VTlQg"
+"KDIpCiNkZWZpbmUgREJHX0FDX05FRyAoMykKI2RlZmluZSBEQkdfQUNfQUNUSVZFICg0KQojZGVma"
+"W5lIERCR19BQ19WSU4gKDUpCiNkZWZpbmUgREJHX0FDX1ZDQiAoNikKI2RlZmluZSBEQkdfQUNfVl"
+"NXTiAoNykKI2RlZmluZSBEQkdfQUNfSUxFRyAoOCkKI2RlZmluZSBEQkdfQUNfUkVGICg5KQojZGV"
+"maW5lIERCR19BQ19JWlZTX1BIWVMgKDEwKQojZGVmaW5lIERCR19PTF9WRVEgKDExKQojZGVmaW5l"
+"IERCR19PTF9XSU5ET1cgKDEyKQojZGVmaW5lIERCR19PTDJfV0lORE9XICgxMykKI2RlZmluZSBEQ"
+"kdfUkVGX0VWVCAoMTQpCiNkZWZpbmUgREJHX1pWU19FVlQgKDE1KQojZGVmaW5lIERCR19XRF9FWF"
+"BJUkVEICgxNikKI2RlZmluZSBEQkdfV0RfQUdFX1VTICgxNykKI2RlZmluZSBEQkdfT0xfQUdFX1V"
+"TICgxOCkKI2RlZmluZSBEQkdfT0xfRVhJVF9VUCAoMTkpCiNkZWZpbmUgREJHX09MX0VYSVRfRE4g"
+"KDIwKQojZGVmaW5lIERCR19PTDJfRVhJVF9VUCAoMjEpCiNkZWZpbmUgREJHX09MMl9FWElUX0ROI"
+"CgyMikKI2RlZmluZSBEQkdfT0xfVFJFRl9VUyAoMjMpCiNkZWZpbmUgREJHX09MX1RaVlNfVVMgKD"
+"I0KQojZGVmaW5lIERCR19PTDJfVFJFRl9VUyAoMjUpCiNkZWZpbmUgREJHX09MMl9UWlZTX1VTICg"
+"yNikKI2RlZmluZSBEQkdfT0xfU0VTU0lPTl9VUyAoMjcpCiNkZWZpbmUgREJHX09MMl9TRVNTSU9O"
+"X1VTICgyOCkKI2RlZmluZSBEQkdfT0xfSV9BTEFSTSAoMjkpCiNkZWZpbmUgREJHX09MX0xPTkdfQ"
+"UxBUk0gKDMwKQojZGVmaW5lIERCR19PTDJfTE9OR19BTEFSTSAoMzEpCiNkZWZpbmUgREJHX1ZDQl"
+"9UUkFDS0lOR19FUlJPUiAoMzIpCiNkZWZpbmUgREJHX1JFRl9DTVAgKDMzKQojZGVmaW5lIERCR19"
+"aVlNfQ01QICgzNCkKI2RlZmluZSBEQkdfT0xfU0FGRV9VUCAoMzUpCiNkZWZpbmUgREJHX09MX1NB"
+"RkVfRE4gKDM2KQojZGVmaW5lIERCR19PTDJfU0FGRV9VUCAoMzcpCiNkZWZpbmUgREJHX09MMl9TQ"
+"UZFX0ROICgzOCkKI2RlZmluZSBPVVRfRzFIIE91dHB1dFNpZ25hbCgwLDApCiNkZWZpbmUgT1VUX0"
+"cxTCBPdXRwdXRTaWduYWwoMSwwKQojZGVmaW5lIE9VVF9HMkggT3V0cHV0U2lnbmFsKDIsMCkKI2R"
+"lZmluZSBPVVRfRzJMIE91dHB1dFNpZ25hbCgzLDApCiNkZWZpbmUgT1VUX0czSCBPdXRwdXRTaWdu"
+"YWwoNCwwKQojZGVmaW5lIE9VVF9HM0wgT3V0cHV0U2lnbmFsKDUsMCkKLyogT3V0cHV0IHRlcm1pb"
+"mFsIDYgaXMgYSB2ZWN0b3Igb2YgMzkgZGlhZ25vc3RpY3MuICovCiNkZWZpbmUgREVCVUcobikgT3"
+"V0cHV0U2lnbmFsKDYsbikKCi8qIFRoZSBmb2xsb3dpbmcgbWFzayBpcyBnZW5lcmF0ZWQgRlJPTSB"
+"FQUNIIC5vdXRwdXQgUkVRIGNvbW1hbmQuICovCnN0YXRpYyBpbnQgcGxlY3NfcmVxX2xvdyhpbnQg"
+"cGFpcixpbnQgcykgewogc3dpdGNoKHBhaXIpIHsKICBjYXNlIDE6IHN3aXRjaChzKSB7CiAgICBjY"
+"XNlIDA6IHJldHVybiAxOwogICAgY2FzZSA0OiByZXR1cm4gMTsKICAgIGNhc2UgNzogcmV0dXJuID"
+"E7CiAgICBjYXNlIDk6IHJldHVybiAxOwogICAgY2FzZSAxMDogcmV0dXJuIDE7CiAgICBjYXNlIDE"
+"xOiByZXR1cm4gMTsKICAgIGNhc2UgMTI6IHJldHVybiAxOwogICAgY2FzZSAyMjogcmV0dXJuIDE7"
+"CiAgICBjYXNlIDI4OiByZXR1cm4gMTsKICAgIGNhc2UgMzI6IHJldHVybiAxOwogICAgY2FzZSAzN"
+"DogcmV0dXJuIDE7CiAgICBjYXNlIDM2OiByZXR1cm4gMTsKICAgIGNhc2UgMzc6IHJldHVybiAxOw"
+"ogICAgY2FzZSAzODogcmV0dXJuIDE7CiAgICBjYXNlIDQwOiByZXR1cm4gMTsKICAgIGNhc2UgNDE"
+"6IHJldHVybiAxOwogICAgY2FzZSA1MDogcmV0dXJuIDE7CiAgICBjYXNlIDUyOiByZXR1cm4gMTsK"
+"ICAgIGNhc2UgNTM6IHJldHVybiAxOwogICAgY2FzZSA1NDogcmV0dXJuIDE7CiAgICBjYXNlIDU1O"
+"iByZXR1cm4gMTsKICAgIGNhc2UgNjA6IHJldHVybiAxOwogICAgY2FzZSA2MjogcmV0dXJuIDE7Ci"
+"AgICBjYXNlIDY1OiByZXR1cm4gMTsKICAgIGNhc2UgNzA6IHJldHVybiAxOwogICAgY2FzZSA3Mzo"
+"gcmV0dXJuIDE7CiAgICBjYXNlIDc1OiByZXR1cm4gMTsKICAgIGNhc2UgODA6IHJldHVybiAxOwog"
+"ICAgZGVmYXVsdDogcmV0dXJuIDA7CiAgfQogIGNhc2UgMjogc3dpdGNoKHMpIHsKICAgIGNhc2UgM"
+"DogcmV0dXJuIDE7CiAgICBjYXNlIDU6IHJldHVybiAxOwogICAgY2FzZSA3OiByZXR1cm4gMTsKIC"
+"AgIGNhc2UgODogcmV0dXJuIDE7CiAgICBjYXNlIDEwOiByZXR1cm4gMTsKICAgIGNhc2UgMTE6IHJ"
+"ldHVybiAxOwogICAgY2FzZSAxMjogcmV0dXJuIDE7CiAgICBjYXNlIDIwOiByZXR1cm4gMTsKICAg"
+"IGNhc2UgMjQ6IHJldHVybiAxOwogICAgY2FzZSAyODogcmV0dXJuIDE7CiAgICBjYXNlIDMwOiByZ"
+"XR1cm4gMTsKICAgIGNhc2UgMzM6IHJldHVybiAxOwogICAgY2FzZSAzNDogcmV0dXJuIDE7CiAgIC"
+"BjYXNlIDM2OiByZXR1cm4gMTsKICAgIGNhc2UgMzg6IHJldHVybiAxOwogICAgY2FzZSAzOTogcmV"
+"0dXJuIDE7CiAgICBjYXNlIDQxOiByZXR1cm4gMTsKICAgIGNhc2UgNTA6IHJldHVybiAxOwogICAg"
+"Y2FzZSA1MTogcmV0dXJuIDE7CiAgICBjYXNlIDUzOiByZXR1cm4gMTsKICAgIGNhc2UgNTQ6IHJld"
+"HVybiAxOwogICAgY2FzZSA1NTogcmV0dXJuIDE7CiAgICBjYXNlIDYwOiByZXR1cm4gMTsKICAgIG"
+"Nhc2UgNjE6IHJldHVybiAxOwogICAgY2FzZSA2MzogcmV0dXJuIDE7CiAgICBjYXNlIDcxOiByZXR"
+"1cm4gMTsKICAgIGNhc2UgNzM6IHJldHVybiAxOwogICAgY2FzZSA3NDogcmV0dXJuIDE7CiAgICBj"
+"YXNlIDgxOiByZXR1cm4gMTsKICAgIGRlZmF1bHQ6IHJldHVybiAwOwogIH0KICBjYXNlIDM6IHN3a"
+"XRjaChzKSB7CiAgICBjYXNlIDA6IHJldHVybiAxOwogICAgY2FzZSA2OiByZXR1cm4gMTsKICAgIG"
+"Nhc2UgODogcmV0dXJuIDE7CiAgICBjYXNlIDk6IHJldHVybiAxOwogICAgY2FzZSAxMDogcmV0dXJ"
+"uIDE7CiAgICBjYXNlIDExOiByZXR1cm4gMTsKICAgIGNhc2UgMTI6IHJldHVybiAxOwogICAgY2Fz"
+"ZSAyMDogcmV0dXJuIDE7CiAgICBjYXNlIDI2OiByZXR1cm4gMTsKICAgIGNhc2UgMzA6IHJldHVyb"
+"iAxOwogICAgY2FzZSAzMjogcmV0dXJuIDE7CiAgICBjYXNlIDM0OiByZXR1cm4gMTsKICAgIGNhc2"
+"UgMzU6IHJldHVybiAxOwogICAgY2FzZSAzNjogcmV0dXJuIDE7CiAgICBjYXNlIDM4OiByZXR1cm4"
+"gMTsKICAgIGNhc2UgMzk6IHJldHVybiAxOwogICAgY2FzZSA0MDogcmV0dXJuIDE7CiAgICBjYXNl"
+"IDUxOiByZXR1cm4gMTsKICAgIGNhc2UgNTI6IHJldHVybiAxOwogICAgY2FzZSA1MzogcmV0dXJuI"
+"DE7CiAgICBjYXNlIDU0OiByZXR1cm4gMTsKICAgIGNhc2UgNTU6IHJldHVybiAxOwogICAgY2FzZS"
+"A2MTogcmV0dXJuIDE7CiAgICBjYXNlIDYyOiByZXR1cm4gMTsKICAgIGNhc2UgNjQ6IHJldHVybiA"
+"xOwogICAgY2FzZSA3MjogcmV0dXJuIDE7CiAgICBjYXNlIDc0OiByZXR1cm4gMTsKICAgIGNhc2Ug"
+"NzU6IHJldHVybiAxOwogICAgY2FzZSA4MjogcmV0dXJuIDE7CiAgICBkZWZhdWx0OiByZXR1cm4gM"
+"DsKICB9CiBkZWZhdWx0OnJldHVybiAwOwogfQp9Ci8qIENvZGUgZGVjbGFyYXRpb25zIGFyZSBjb2"
+"1waWxlZCBvdXRzaWRlIFBMRUNTIGNhbGxiYWNrcy4gIFRoZQogKiBJbnB1dFNpZ25hbCBtYWNybyB"
+"pcyB2YWxpZCBpbiBPdXRwdXQvVXBkYXRlIGNvZGUgYnV0IGNhbm5vdCBiZQogKiBldmFsdWF0ZWQg"
+"aW5zaWRlIHRoaXMgZ2xvYmFsIGhlbHBlci4gIFBhc3MgcmF3IHNjYWxhciBpbnB1dHMgaW4uICovC"
+"nN0YXRpYyB2b2lkIHBsZWNzX25vcm0oZG91YmxlIGdyaWRfbG4sIGRvdWJsZSB2X2wwLCBkb3VibG"
+"Ugdl9sYzAsCiAgICAgICAgICAgICAgICAgICAgICAgZG91YmxlIHZfc3duMCwgZG91YmxlIHZfZGM"
+"sIGRvdWJsZSBpX2xlZywKICAgICAgICAgICAgICAgICAgICAgICBkb3VibGUgaV9yZWYsIGRvdWJs"
+"ZSBpX3p2cywKICAgICAgICAgICAgICAgICAgICAgICBkb3VibGUgKnBvbCwgZG91YmxlICp2aW4sI"
+"GRvdWJsZSAqY2IsCiAgICAgICAgICAgICAgICAgICAgICAgZG91YmxlICp2c3duLCBkb3VibGUgKm"
+"lsZWcsIGRvdWJsZSAqcmVmLAogICAgICAgICAgICAgICAgICAgICAgIGRvdWJsZSAqenZzcGh5cyk"
+"KewogaW50IG5lZyA9IEFDX0VOQUJMRSAmJiBncmlkX2xuIDwgMC4wOwogKnBvbCA9IG5lZyA/IC0x"
+"LjAgOiAxLjA7CiAqdmluICA9IG5lZyA/IHZfZGMtdl9sMCA6IHZfbDA7CiAqY2IgICA9IG5lZyA/I"
+"HZfZGMtdl9sYzA6IHZfbGMwOwogKnZzd24gPSBuZWcgPyB2X2RjLXZfc3duMDp2X3N3bjA7CiAqaW"
+"xlZyA9ICgqcG9sKSppX2xlZzsKICpyZWYgID0gKCpwb2wpKmlfcmVmOwogKnp2c3BoeXMgPSAoKnB"
+"vbCkqaV96dnM7Cn0Kc3RhdGljIGRvdWJsZSBwbGVjc19maXJzdF9ib3VuZChpbnQgdXBwZXIpIHty"
+"ZXR1cm4gVk9fTk9NSU5BTCAqICh1cHBlciA/IDIuMC8zLjAgOiAxLjAvMy4wKTt9CnN0YXRpYyBkb"
+"3VibGUgcGxlY3NfdHJlZihkb3VibGUgcmVmLCBkb3VibGUgaWxlZywgZG91YmxlIHZlcSwgZG91Ym"
+"xlIHZzd24pIHsKIHJldHVybiBNQVgoMC4sKHJlZi1pbGVnKSpPTF9MRVEvTUFYKDAuMSx2ZXEtdnN"
+"3bikpOwp9CnN0YXRpYyBkb3VibGUgcGxlY3NfdHp2cyhkb3VibGUgenZzLCBkb3VibGUgaWxlZywg"
+"ZG91YmxlIHZlcSwgZG91YmxlIHZzd24pIHsKIHJldHVybiBNQVgoMC4sKGlsZWctenZzKSpPTF9MR"
+"VEvTUFYKDAuMSx2c3duLXZlcSkpOwp9CnN0YXRpYyB2b2lkIHBsZWNzX2RlYWRsaW5lKGRvdWJsZS"
+"AqbiwgZG91YmxlIHQsIGRvdWJsZSBub3cpIHsKIGlmICh0ID4gbm93ICsgMmUtMTQgJiYgdCA8ICp"
+"uKSAqbiA9IHQ7Cn0K"
+        Show          off
+      }
+      Parameter {
+        Variable      "StartFcn"
+        Value         "/* PLECS C-Script / Start function. */\n"
+"D_STATE = 0.0;\n"
+"D_STATE_ENTER = CurrentTime;\n"
+"D_OL_COUNT = 0.0;\n"
+"D_OL2_COUNT = 0.0;\n"
+"D_SAFE1_UP_START = -1.0;\n"
+"D_SAFE1_DN_START = -1.0;\n"
+"D_SAFE2_UP_START = -1.0;\n"
+"D_SAFE2_DN_START = -1.0;\n"
+"D_REF_CMP_PREV = 0.0;\n"
+"D_ZVS_CMP_PREV = 0.0;\n"
+"D_REF_UNTIL = -1.0;\n"
+"D_ZVS_UNTIL = -1.0;\n"
+"D_OL_SESSION_START = -1.0;\n"
+"D_OL2_SESSION_START = -1.0;\n"
+"D_PREV_REQ1H = 0.0;\n"
+"D_REQ1H_ON_START = CurrentTime;\n"
+"D_PREV_REQ1L = 0.0;\n"
+"D_REQ1L_ON_START = CurrentTime;\n"
+"D_PREV_REQ2H = 0.0;\n"
+"D_REQ2H_ON_START = CurrentTime;\n"
+"D_PREV_REQ2L = 0.0;\n"
+"D_REQ2L_ON_START = CurrentTime;\n"
+"D_PREV_REQ3H = 0.0;\n"
+"D_REQ3H_ON_START = CurrentTime;\n"
+"D_PREV_REQ3L = 0.0;\n"
+"D_REQ3L_ON_START = CurrentTime;\n"
+"NextSampleHit = DBL_MAX;\n"
+        Show          off
+      }
+      Parameter {
+        Variable      "OutputFcn"
+        Value         "/* PLECS C-Script / Output function. Do not update disc"
+"rete state here. */\n"
+"{\n"
+"  const double now = CurrentTime;\n"
+"  const int s = (int)(D_STATE + 0.5);\n"
+"  const double age = MAX(0., now-D_STATE_ENTER);\n"
+"  double pol,vin,cb,vswn,ileg,ref,zvs_phys;\n"
+"  plecs_norm(IN_V_GRID_LN, IN_V_L0, IN_V_LC0, IN_V_SWN0,\n"
+"             IN_V_DC, IN_I_LEG, IN_I_REF, IN_I_ZVS,\n"
+"             &pol, &vin, &cb, &vswn, &ileg, &ref, &zvs_phys);\n"
+"  const int neg = pol < 0.0;\n"
+"  const int active = !(AC_BLANK_ENABLE && fabs(IN_V_GRID_LN) < AC_ZERO_V);\n"
+"  const double veq = (LB_H*vin+LG_H*cb)/(LG_H+LB_H);\n"
+"  const double b1 = plecs_first_bound(0);\n"
+"  const double b2 = plecs_first_bound(1);\n"
+"  const double mon1 = OL_USE_VEQ ? veq: vin;\n"
+"  const double mon2 = OL2_USE_VEQ ? veq: vin;\n"
+"  const int ol_window = OL_ENABLE && active && vin>0. && fabs(mon1-b1)<OL_ENT"
+"RY_BAND;\n"
+"  const int ol2_window = OL2_ENABLE && active && vin>0. && fabs(mon2-b2)<OL2_"
+"ENTRY_BAND;\n"
+"  const int ol1_active = s>=50 && s<=65;\n"
+"  const int ol2_active = s>=70 && s<=85;\n"
+"  const int safe1up = OL_ENABLE && active && veq>b1+OL_EXIT_BAND && vin>b1+OL"
+"_GRID_MARGIN && fabs(cb-vin)<OL_ERR_MAX;\n"
+"  const int safe1dn = OL_ENABLE && active && veq<b1-OL_EXIT_BAND && vin<b1-OL"
+"_GRID_MARGIN && fabs(cb-vin)<OL_ERR_MAX;\n"
+"  const int safe2up = OL2_ENABLE && active && veq>b2+OL2_EXIT_BAND && vin>b2+"
+"OL2_GRID_MARGIN && fabs(cb-vin)<OL2_ERR_MAX;\n"
+"  const int safe2dn = OL2_ENABLE && active && veq<b2-OL2_EXIT_BAND && vin<b2-"
+"OL_GRID_MARGIN && fabs(cb-vin)<OL2_ERR_MAX;\n"
+"  const double t_ref = plecs_tref(ref,ileg,veq,vswn);\n"
+"  const double t_zvs = plecs_tzvs(IN_I_ZVS,ileg,veq,vswn);\n"
+"  const int cmp_ref = ileg > ref;\n"
+"  const int cmp_zvs = ileg < IN_I_ZVS;\n"
+"  const int wd_expired = WD_ENABLE && (s<20) && age>=T_WD && active;\n"
+"  const int wd_ref = wd_expired && (s==0 || (s>=10 && s<=12) || (s>=4 && s<=9"
+" && ileg>=0.));\n"
+"  const int wd_zvs = wd_expired && ((s>=1 && s<=3) || (s>=4 && s<=9 && ileg<0"
+".));\n"
+"  const int ref_evt = active && ((cmp_ref && now<D_REF_UNTIL) || wd_ref);\n"
+"  const int zvs_evt = active && ((cmp_zvs && now<D_ZVS_UNTIL) || wd_zvs);\n"
+"  const int ol_exit_up = D_OL_COUNT>=OL_CYCLES && safe1up && D_SAFE1_UP_START"
+">=0. && now-D_SAFE1_UP_START>=OL_EXIT_HOLD && age>=OL_EXIT_SETTLE && ileg < r"
+"ef-OL_CURRENT_MARGIN && veq>vswn && t_ref<OL_EXIT_TMAX;\n"
+"  const int ol_exit_dn = D_OL_COUNT>=OL_CYCLES && safe1dn && D_SAFE1_DN_START"
+">=0. && now-D_SAFE1_DN_START>=OL_EXIT_HOLD && age>=OL_EXIT_SETTLE && ileg > I"
+"N_I_ZVS+OL_CURRENT_MARGIN && vswn>veq && t_zvs<OL_EXIT_TMAX;\n"
+"  const int ol2_exit_up = D_OL2_COUNT>=OL2_CYCLES && safe2up && D_SAFE2_UP_ST"
+"ART>=0. && now-D_SAFE2_UP_START>=OL2_EXIT_HOLD && age>=OL2_EXIT_SETTLE && ile"
+"g < ref-OL2_CURRENT_MARGIN && veq>vswn && t_ref<OL2_EXIT_TMAX;\n"
+"  const int ol2_exit_dn = D_OL2_COUNT>=OL2_CYCLES && safe2dn && D_SAFE2_DN_ST"
+"ART>=0. && now-D_SAFE2_DN_START>=OL2_EXIT_HOLD && age>=OL2_EXIT_SETTLE && ile"
+"g > IN_I_ZVS+OL2_CURRENT_MARGIN && vswn>veq && t_zvs<OL2_EXIT_TMAX;\n"
+"\n"
+"  /* Each gate is active-high and internally delayed by TDT after request ass"
+"ertion.\n"
+"   * Negative half-wave swaps each complementary H/L pair. LF leg is EXTERNAL"
+". */\n"
+"  if (IsMajorStep) {\n"
+"    OUT_G1H = (active && (neg ? plecs_req_low(1,s) : !plecs_req_low(1,s)) && "
+"D_PREV_REQ1H>0.5 && now-D_REQ1H_ON_START>=TDT) ? 1.0 : 0.0;\n"
+"    OUT_G1L = (active && (neg ? !plecs_req_low(1,s) : plecs_req_low(1,s)) && "
+"D_PREV_REQ1L>0.5 && now-D_REQ1L_ON_START>=TDT) ? 1.0 : 0.0;\n"
+"    OUT_G2H = (active && (neg ? plecs_req_low(2,s) : !plecs_req_low(2,s)) && "
+"D_PREV_REQ2H>0.5 && now-D_REQ2H_ON_START>=TDT) ? 1.0 : 0.0;\n"
+"    OUT_G2L = (active && (neg ? !plecs_req_low(2,s) : plecs_req_low(2,s)) && "
+"D_PREV_REQ2L>0.5 && now-D_REQ2L_ON_START>=TDT) ? 1.0 : 0.0;\n"
+"    OUT_G3H = (active && (neg ? plecs_req_low(3,s) : !plecs_req_low(3,s)) && "
+"D_PREV_REQ3H>0.5 && now-D_REQ3H_ON_START>=TDT) ? 1.0 : 0.0;\n"
+"    OUT_G3L = (active && (neg ? !plecs_req_low(3,s) : plecs_req_low(3,s)) && "
+"D_PREV_REQ3L>0.5 && now-D_REQ3L_ON_START>=TDT) ? 1.0 : 0.0;\n"
+"    DEBUG(DBG_MACHINE_STATE) = s;\n"
+"    DEBUG(DBG_OL_COUNT) = D_OL_COUNT;\n"
+"    DEBUG(DBG_OL2_COUNT) = D_OL2_COUNT;\n"
+"    DEBUG(DBG_AC_NEG) = neg;\n"
+"    DEBUG(DBG_AC_ACTIVE) = active;\n"
+"    DEBUG(DBG_AC_VIN) = vin;\n"
+"    DEBUG(DBG_AC_VCB) = cb;\n"
+"    DEBUG(DBG_AC_VSWN) = vswn;\n"
+"    DEBUG(DBG_AC_ILEG) = ileg;\n"
+"    DEBUG(DBG_AC_REF) = ref;\n"
+"    DEBUG(DBG_AC_IZVS_PHYS) = zvs_phys;\n"
+"    DEBUG(DBG_OL_VEQ) = veq;\n"
+"    DEBUG(DBG_OL_WINDOW) = ol_window;\n"
+"    DEBUG(DBG_OL2_WINDOW) = ol2_window;\n"
+"    DEBUG(DBG_REF_EVT) = ref_evt;\n"
+"    DEBUG(DBG_ZVS_EVT) = zvs_evt;\n"
+"    DEBUG(DBG_WD_EXPIRED) = wd_expired;\n"
+"    DEBUG(DBG_WD_AGE_US) = 1e6*age;\n"
+"    DEBUG(DBG_OL_AGE_US) = 1e6*age;\n"
+"    DEBUG(DBG_OL_EXIT_UP) = ol_exit_up;\n"
+"    DEBUG(DBG_OL_EXIT_DN) = ol_exit_dn;\n"
+"    DEBUG(DBG_OL2_EXIT_UP) = ol2_exit_up;\n"
+"    DEBUG(DBG_OL2_EXIT_DN) = ol2_exit_dn;\n"
+"    DEBUG(DBG_OL_TREF_US) = 1e6*t_ref;\n"
+"    DEBUG(DBG_OL_TZVS_US) = 1e6*t_zvs;\n"
+"    DEBUG(DBG_OL2_TREF_US) = 1e6*t_ref;\n"
+"    DEBUG(DBG_OL2_TZVS_US) = 1e6*t_zvs;\n"
+"    DEBUG(DBG_OL_SESSION_US) = (ol1_active && D_OL_SESSION_START>=0.) ? 1e6*("
+"now-D_OL_SESSION_START) : 0.;\n"
+"    DEBUG(DBG_OL2_SESSION_US) = (ol2_active && D_OL2_SESSION_START>=0.) ? 1e6"
+"*(now-D_OL2_SESSION_START) : 0.;\n"
+"    DEBUG(DBG_OL_I_ALARM) = (fabs(IN_I_LEG)>OL_I_WARN || fabs(IN_I_LG)>OL_I_W"
+"ARN || fabs(IN_I_LB)>OL_I_WARN);\n"
+"    DEBUG(DBG_OL_LONG_ALARM) = (ol1_active && D_OL_SESSION_START>=0. && now-D"
+"_OL_SESSION_START>OL_SESSION_WARN);\n"
+"    DEBUG(DBG_OL2_LONG_ALARM) = (ol2_active && D_OL2_SESSION_START>=0. && now"
+"-D_OL2_SESSION_START>OL2_SESSION_WARN);\n"
+"    DEBUG(DBG_VCB_TRACKING_ERROR) = cb-vin;\n"
+"    DEBUG(DBG_REF_CMP) = cmp_ref;\n"
+"    DEBUG(DBG_ZVS_CMP) = cmp_zvs;\n"
+"    DEBUG(DBG_OL_SAFE_UP) = safe1up;\n"
+"    DEBUG(DBG_OL_SAFE_DN) = safe1dn;\n"
+"    DEBUG(DBG_OL2_SAFE_UP) = safe2up;\n"
+"    DEBUG(DBG_OL2_SAFE_DN) = safe2dn;\n"
+"  }\n"
+"  /* Continuous-time root functions: current thresholds, entry/exit bands,\n"
+"   * grid polarity/zero blank and handover safety, to avoid missing events. *"
+"/\n"
+"  ZCSignal(0) = IN_V_GRID_LN;\n"
+"  ZCSignal(1) = fabs(IN_V_GRID_LN)-AC_ZERO_V;\n"
+"  ZCSignal(2) = ileg-ref;\n"
+"  ZCSignal(3) = ileg-IN_I_ZVS;\n"
+"  ZCSignal(4) = mon1-(b1-OL_ENTRY_BAND);\n"
+"  ZCSignal(5) = mon1-(b1+OL_ENTRY_BAND);\n"
+"  ZCSignal(6) = mon2-(b2-OL2_ENTRY_BAND);\n"
+"  ZCSignal(7) = mon2-(b2+OL2_ENTRY_BAND);\n"
+"  ZCSignal(8) = veq-(b1+OL_EXIT_BAND);\n"
+"  ZCSignal(9) = veq-(b1-OL_EXIT_BAND);\n"
+"  ZCSignal(10) = veq-(b2+OL2_EXIT_BAND);\n"
+"  ZCSignal(11) = veq-(b2-OL2_EXIT_BAND);\n"
+"  ZCSignal(12) = vin-(b1+OL_GRID_MARGIN);\n"
+"  ZCSignal(13) = vin-(b1-OL_GRID_MARGIN);\n"
+"  ZCSignal(14) = vin-(b2+OL2_GRID_MARGIN);\n"
+"  ZCSignal(15) = vin-(b2-OL2_GRID_MARGIN);\n"
+"  ZCSignal(16) = fabs(cb-vin)-OL_ERR_MAX;\n"
+"  ZCSignal(17) = fabs(cb-vin)-OL2_ERR_MAX;\n"
+"  ZCSignal(18) = fabs(mon1-b1)-OL_REARM_BAND;\n"
+"  ZCSignal(19) = fabs(mon2-b2)-OL2_REARM_BAND;\n"
+"  ZCSignal(20) = ref-ileg-OL_CURRENT_MARGIN;\n"
+"  ZCSignal(21) = ileg-IN_I_ZVS-OL_CURRENT_MARGIN;\n"
+"  ZCSignal(22) = ref-ileg-OL2_CURRENT_MARGIN;\n"
+"  ZCSignal(23) = ileg-IN_I_ZVS-OL2_CURRENT_MARGIN;\n"
+"  ZCSignal(24) = veq-vswn;\n"
+"  ZCSignal(25) = ileg;\n"
+"  ZCSignal(26) = fabs(IN_I_LEG)-OL_I_WARN;\n"
+"  ZCSignal(27) = fabs(IN_I_LG)-OL_I_WARN;\n"
+"  ZCSignal(28) = fabs(IN_I_LB)-OL_I_WARN;\n"
+"  ZCSignal(29) = vin;\n"
+"}\n"
+        Show          off
+      }
+      Parameter {
+        Variable      "UpdateFcn"
+        Value         "/* PLECS C-Script / Update function. Exactly one main ."
+"rule per call.\n"
+" * The original separate .machine counters become bounded integer variables."
+"\n"
+" */\n"
+"{\n"
+"  const double now = CurrentTime;\n"
+"  const int s = (int)(D_STATE + 0.5);\n"
+"  const double age = MAX(0., now-D_STATE_ENTER);\n"
+"  double pol,vin,cb,vswn,ileg,ref,zvs_phys;\n"
+"  plecs_norm(IN_V_GRID_LN, IN_V_L0, IN_V_LC0, IN_V_SWN0,\n"
+"             IN_V_DC, IN_I_LEG, IN_I_REF, IN_I_ZVS,\n"
+"             &pol, &vin, &cb, &vswn, &ileg, &ref, &zvs_phys);\n"
+"  const int neg = pol < 0.0;\n"
+"  const int active = !(AC_BLANK_ENABLE && fabs(IN_V_GRID_LN) < AC_ZERO_V);\n"
+"  const double veq = (LB_H*vin+LG_H*cb)/(LG_H+LB_H);\n"
+"  const double b1 = plecs_first_bound(0);\n"
+"  const double b2 = plecs_first_bound(1);\n"
+"  const double mon1 = OL_USE_VEQ ? veq: vin;\n"
+"  const double mon2 = OL2_USE_VEQ ? veq: vin;\n"
+"  const int ol_window = OL_ENABLE && active && vin>0. && fabs(mon1-b1)<OL_ENT"
+"RY_BAND;\n"
+"  const int ol2_window = OL2_ENABLE && active && vin>0. && fabs(mon2-b2)<OL2_"
+"ENTRY_BAND;\n"
+"  const int safe1up = OL_ENABLE && active && veq>b1+OL_EXIT_BAND && vin>b1+OL"
+"_GRID_MARGIN && fabs(cb-vin)<OL_ERR_MAX;\n"
+"  const int safe1dn = OL_ENABLE && active && veq<b1-OL_EXIT_BAND && vin<b1-OL"
+"_GRID_MARGIN && fabs(cb-vin)<OL_ERR_MAX;\n"
+"  const int safe2up = OL2_ENABLE && active && veq>b2+OL2_EXIT_BAND && vin>b2+"
+"OL2_GRID_MARGIN && fabs(cb-vin)<OL2_ERR_MAX;\n"
+"  const int safe2dn = OL2_ENABLE && active && veq<b2-OL2_EXIT_BAND && vin<b2-"
+"OL_GRID_MARGIN && fabs(cb-vin)<OL2_ERR_MAX;\n"
+"  const double t_ref = plecs_tref(ref,ileg,veq,vswn);\n"
+"  const double t_zvs = plecs_tzvs(IN_I_ZVS,ileg,veq,vswn);\n"
+"  const int cmp_ref = ileg > ref;\n"
+"  const int cmp_zvs = ileg < IN_I_ZVS;\n"
+"  const int wd_expired = WD_ENABLE && (s<20) && age>=T_WD && active;\n"
+"  const int wd_ref = wd_expired && (s==0 || (s>=10 && s<=12) || (s>=4 && s<=9"
+" && ileg>=0.));\n"
+"  const int wd_zvs = wd_expired && ((s>=1 && s<=3) || (s>=4 && s<=9 && ileg<0"
+".));\n"
+"\n"
+"  /* Register comparator rising edges: emulate LTspice delayed-comparator T_E"
+"VENT pulse. */\n"
+"  if (cmp_ref && !D_REF_CMP_PREV) D_REF_UNTIL = now + T_EVENT;\n"
+"  if (cmp_zvs && !D_ZVS_CMP_PREV) D_ZVS_UNTIL = now + T_EVENT;\n"
+"  D_REF_CMP_PREV = cmp_ref;\n"
+"  D_ZVS_CMP_PREV = cmp_zvs;\n"
+"  /* Re-evaluate pulse availability after current-step rising-edge registrati"
+"on. */\n"
+"  const int this_ref_evt = active && ((cmp_ref && now < D_REF_UNTIL) || wd_re"
+"f);\n"
+"  const int this_zvs_evt = active && ((cmp_zvs && now < D_ZVS_UNTIL) || wd_zv"
+"s);\n"
+"\n"
+"  /* Persistent safe-exit qualification. -1 means unsafe/not counting. */\n"
+"  if (safe1up) {if (D_SAFE1_UP_START<0.) D_SAFE1_UP_START=now;} else D_SAFE1_"
+"UP_START=-1.;\n"
+"  if (safe1dn) {if (D_SAFE1_DN_START<0.) D_SAFE1_DN_START=now;} else D_SAFE1_"
+"DN_START=-1.;\n"
+"  if (safe2up) {if (D_SAFE2_UP_START<0.) D_SAFE2_UP_START=now;} else D_SAFE2_"
+"UP_START=-1.;\n"
+"  if (safe2dn) {if (D_SAFE2_DN_START<0.) D_SAFE2_DN_START=now;} else D_SAFE2_"
+"DN_START=-1.;\n"
+"\n"
+"  /* Recompute guards against updated qualification timestamps. */\n"
+"  const int exit1up = D_OL_COUNT>=OL_CYCLES && safe1up && D_SAFE1_UP_START>=0"
+". && now-D_SAFE1_UP_START>=OL_EXIT_HOLD && age>=OL_EXIT_SETTLE && ileg < ref-"
+"OL_CURRENT_MARGIN && veq>vswn && t_ref<OL_EXIT_TMAX;\n"
+"  const int exit1dn = D_OL_COUNT>=OL_CYCLES && safe1dn && D_SAFE1_DN_START>=0"
+". && now-D_SAFE1_DN_START>=OL_EXIT_HOLD && age>=OL_EXIT_SETTLE && ileg > IN_I"
+"_ZVS+OL_CURRENT_MARGIN && vswn>veq && t_zvs<OL_EXIT_TMAX;\n"
+"  const int exit2up = D_OL2_COUNT>=OL2_CYCLES && safe2up && D_SAFE2_UP_START>"
+"=0. && now-D_SAFE2_UP_START>=OL2_EXIT_HOLD && age>=OL2_EXIT_SETTLE && ileg < "
+"ref-OL2_CURRENT_MARGIN && veq>vswn && t_ref<OL2_EXIT_TMAX;\n"
+"  const int exit2dn = D_OL2_COUNT>=OL2_CYCLES && safe2dn && D_SAFE2_DN_START>"
+"=0. && now-D_SAFE2_DN_START>=OL2_EXIT_HOLD && age>=OL2_EXIT_SETTLE && ileg > "
+"IN_I_ZVS+OL2_CURRENT_MARGIN && vswn>veq && t_zvs<OL2_EXIT_TMAX;\n"
+"\n"
+"  int next = s;\n"
+"  /* Original first .rule uses wildcard reset, all remaining rules preserve o"
+"rder. */\n"
+"  if ((1) && (active<0.5 && s>0.5)) next = 0;  /* * -> RESET_ALL_L */\n"
+"  else if ((s==7) && (ol_window>0.5 && D_OL_COUNT<0.5)) next = 50;  /* L12 ->"
+" OL_LO_12 */\n"
+"  else if ((s==8) && (ol_window>0.5 && D_OL_COUNT<0.5)) next = 51;  /* L23 ->"
+" OL_LO_23 */\n"
+"  else if ((s==9) && (ol_window>0.5 && D_OL_COUNT<0.5)) next = 52;  /* L31 ->"
+" OL_LO_31 */\n"
+"  else if ((s==50) && (exit1up>0.5)) next = 7;  /* OL_LO_12 -> L12 */\n"
+"  else if ((s==51) && (exit1up>0.5)) next = 8;  /* OL_LO_23 -> L23 */\n"
+"  else if ((s==52) && (exit1up>0.5)) next = 9;  /* OL_LO_31 -> L31 */\n"
+"  else if ((s==60) && (exit1dn>0.5)) next = 7;  /* OL_HI_12 -> L12 */\n"
+"  else if ((s==61) && (exit1dn>0.5)) next = 8;  /* OL_HI_23 -> L23 */\n"
+"  else if ((s==62) && (exit1dn>0.5)) next = 9;  /* OL_HI_31 -> L31 */\n"
+"  else if ((s==50) && (age>=OL_MIDTIME)) next = 53;  /* OL_LO_12 -> OL_Z_1 */"
+"\n"
+"  else if ((s==51) && (age>=OL_MIDTIME)) next = 54;  /* OL_LO_23 -> OL_Z_2 */"
+"\n"
+"  else if ((s==52) && (age>=OL_MIDTIME)) next = 55;  /* OL_LO_31 -> OL_Z_3 */"
+"\n"
+"  else if ((s==53) && (age>=OL_MIN_TIME && (ileg>=ref || age>=OL_MAX_TIME))) "
+"next = 61;  /* OL_Z_1 -> OL_HI_23 */\n"
+"  else if ((s==54) && (age>=OL_MIN_TIME && (ileg>=ref || age>=OL_MAX_TIME))) "
+"next = 62;  /* OL_Z_2 -> OL_HI_31 */\n"
+"  else if ((s==55) && (age>=OL_MIN_TIME && (ileg>=ref || age>=OL_MAX_TIME))) "
+"next = 60;  /* OL_Z_3 -> OL_HI_12 */\n"
+"  else if ((s==60) && (age>=OL_MIDTIME)) next = 63;  /* OL_HI_12 -> OL_U_12 *"
+"/\n"
+"  else if ((s==61) && (age>=OL_MIDTIME)) next = 64;  /* OL_HI_23 -> OL_U_23 *"
+"/\n"
+"  else if ((s==62) && (age>=OL_MIDTIME)) next = 65;  /* OL_HI_31 -> OL_U_31 *"
+"/\n"
+"  else if ((s==63) && (age>=OL_MIN_TIME && (ileg<=IN_I_ZVS || age>=OL_MAX_TIM"
+"E))) next = 51;  /* OL_U_12 -> OL_LO_23 */\n"
+"  else if ((s==64) && (age>=OL_MIN_TIME && (ileg<=IN_I_ZVS || age>=OL_MAX_TIM"
+"E))) next = 52;  /* OL_U_23 -> OL_LO_31 */\n"
+"  else if ((s==65) && (age>=OL_MIN_TIME && (ileg<=IN_I_ZVS || age>=OL_MAX_TIM"
+"E))) next = 50;  /* OL_U_31 -> OL_LO_12 */\n"
+"  else if ((s==4) && (ol2_window>0.5 && D_OL2_COUNT<0.5)) next = 70;  /* L1 -"
+"> OL2_LO_1 */\n"
+"  else if ((s==5) && (ol2_window>0.5 && D_OL2_COUNT<0.5)) next = 71;  /* L2 -"
+"> OL2_LO_2 */\n"
+"  else if ((s==6) && (ol2_window>0.5 && D_OL2_COUNT<0.5)) next = 72;  /* L3 -"
+"> OL2_LO_3 */\n"
+"  else if ((s==70) && (exit2up>0.5)) next = 4;  /* OL2_LO_1 -> L1 */\n"
+"  else if ((s==71) && (exit2up>0.5)) next = 5;  /* OL2_LO_2 -> L2 */\n"
+"  else if ((s==72) && (exit2up>0.5)) next = 6;  /* OL2_LO_3 -> L3 */\n"
+"  else if ((s==80) && (exit2dn>0.5)) next = 4;  /* OL2_HI_1 -> L1 */\n"
+"  else if ((s==81) && (exit2dn>0.5)) next = 5;  /* OL2_HI_2 -> L2 */\n"
+"  else if ((s==82) && (exit2dn>0.5)) next = 6;  /* OL2_HI_3 -> L3 */\n"
+"  else if ((s==70) && (age>=OL2_MIDTIME)) next = 73;  /* OL2_LO_1 -> OL2_Z_12"
+" */\n"
+"  else if ((s==71) && (age>=OL2_MIDTIME)) next = 74;  /* OL2_LO_2 -> OL2_Z_23"
+" */\n"
+"  else if ((s==72) && (age>=OL2_MIDTIME)) next = 75;  /* OL2_LO_3 -> OL2_Z_31"
+" */\n"
+"  else if ((s==73) && (age>=OL2_MIN_TIME && (ileg>=ref || age>=OL2_MAX_TIME))"
+") next = 81;  /* OL2_Z_12 -> OL2_HI_2 */\n"
+"  else if ((s==74) && (age>=OL2_MIN_TIME && (ileg>=ref || age>=OL2_MAX_TIME))"
+") next = 82;  /* OL2_Z_23 -> OL2_HI_3 */\n"
+"  else if ((s==75) && (age>=OL2_MIN_TIME && (ileg>=ref || age>=OL2_MAX_TIME))"
+") next = 80;  /* OL2_Z_31 -> OL2_HI_1 */\n"
+"  else if ((s==80) && (age>=OL2_MIDTIME)) next = 83;  /* OL2_HI_1 -> OL2_U_1 "
+"*/\n"
+"  else if ((s==81) && (age>=OL2_MIDTIME)) next = 84;  /* OL2_HI_2 -> OL2_U_2 "
+"*/\n"
+"  else if ((s==82) && (age>=OL2_MIDTIME)) next = 85;  /* OL2_HI_3 -> OL2_U_3 "
+"*/\n"
+"  else if ((s==83) && (age>=OL2_MIN_TIME && (ileg<=IN_I_ZVS || age>=OL2_MAX_T"
+"IME))) next = 71;  /* OL2_U_1 -> OL2_LO_2 */\n"
+"  else if ((s==84) && (age>=OL2_MIN_TIME && (ileg<=IN_I_ZVS || age>=OL2_MAX_T"
+"IME))) next = 72;  /* OL2_U_2 -> OL2_LO_3 */\n"
+"  else if ((s==85) && (age>=OL2_MIN_TIME && (ileg<=IN_I_ZVS || age>=OL2_MAX_T"
+"IME))) next = 70;  /* OL2_U_3 -> OL2_LO_1 */\n"
+"  else if ((s==0) && (this_ref_evt>0.5)) next = 20;  /* RESET_ALL_L -> W_RESE"
+"T_REF */\n"
+"  else if ((s==20) && (this_ref_evt<0.5)) next = 8;  /* W_RESET_REF -> L23 */"
+"\n"
+"  else if ((s==1) && (this_ref_evt>0.5)) next = 21;  /* H1 -> W_H1_REF */\n"
+"  else if ((s==1) && (this_zvs_evt>0.5)) next = 22;  /* H1 -> W_H1_ZVS */\n"
+"  else if ((s==21) && (this_ref_evt<0.5)) next = 2;  /* W_H1_REF -> H2 */\n"
+"  else if ((s==22) && (this_zvs_evt<0.5)) next = 4;  /* W_H1_ZVS -> L1 */\n"
+"  else if ((s==2) && (this_ref_evt>0.5)) next = 23;  /* H2 -> W_H2_REF */\n"
+"  else if ((s==2) && (this_zvs_evt>0.5)) next = 24;  /* H2 -> W_H2_ZVS */\n"
+"  else if ((s==23) && (this_ref_evt<0.5)) next = 3;  /* W_H2_REF -> H3 */\n"
+"  else if ((s==24) && (this_zvs_evt<0.5)) next = 5;  /* W_H2_ZVS -> L2 */\n"
+"  else if ((s==3) && (this_ref_evt>0.5)) next = 25;  /* H3 -> W_H3_REF */\n"
+"  else if ((s==3) && (this_zvs_evt>0.5)) next = 26;  /* H3 -> W_H3_ZVS */\n"
+"  else if ((s==25) && (this_ref_evt<0.5)) next = 1;  /* W_H3_REF -> H1 */\n"
+"  else if ((s==26) && (this_zvs_evt<0.5)) next = 6;  /* W_H3_ZVS -> L3 */\n"
+"  else if ((s==4) && (this_ref_evt>0.5)) next = 27;  /* L1 -> W_L1_REF */\n"
+"  else if ((s==4) && (this_zvs_evt>0.5)) next = 28;  /* L1 -> W_L1_ZVS */\n"
+"  else if ((s==27) && (this_ref_evt<0.5)) next = 2;  /* W_L1_REF -> H2 */\n"
+"  else if ((s==28) && (this_zvs_evt<0.5)) next = 7;  /* W_L1_ZVS -> L12 */\n"
+"  else if ((s==5) && (this_ref_evt>0.5)) next = 29;  /* L2 -> W_L2_REF */\n"
+"  else if ((s==5) && (this_zvs_evt>0.5)) next = 30;  /* L2 -> W_L2_ZVS */\n"
+"  else if ((s==29) && (this_ref_evt<0.5)) next = 3;  /* W_L2_REF -> H3 */\n"
+"  else if ((s==30) && (this_zvs_evt<0.5)) next = 8;  /* W_L2_ZVS -> L23 */\n"
+"  else if ((s==6) && (this_ref_evt>0.5)) next = 31;  /* L3 -> W_L3_REF */\n"
+"  else if ((s==6) && (this_zvs_evt>0.5)) next = 32;  /* L3 -> W_L3_ZVS */\n"
+"  else if ((s==31) && (this_ref_evt<0.5)) next = 1;  /* W_L3_REF -> H1 */\n"
+"  else if ((s==32) && (this_zvs_evt<0.5)) next = 9;  /* W_L3_ZVS -> L31 */\n"
+"  else if ((s==7) && (this_ref_evt>0.5)) next = 33;  /* L12 -> W_L12_REF */\n"
+"  else if ((s==7) && (this_zvs_evt>0.5)) next = 34;  /* L12 -> W_L12_ZVS */\n"
+"  else if ((s==33) && (this_ref_evt<0.5)) next = 5;  /* W_L12_REF -> L2 */\n"
+"  else if ((s==34) && (this_zvs_evt<0.5)) next = 10;  /* W_L12_ZVS -> L123_P1"
+" */\n"
+"  else if ((s==8) && (this_ref_evt>0.5)) next = 35;  /* L23 -> W_L23_REF */\n"
+"  else if ((s==8) && (this_zvs_evt>0.5)) next = 36;  /* L23 -> W_L23_ZVS */\n"
+"  else if ((s==35) && (this_ref_evt<0.5)) next = 6;  /* W_L23_REF -> L3 */\n"
+"  else if ((s==36) && (this_zvs_evt<0.5)) next = 11;  /* W_L23_ZVS -> L123_P2"
+" */\n"
+"  else if ((s==9) && (this_ref_evt>0.5)) next = 37;  /* L31 -> W_L31_REF */\n"
+"  else if ((s==9) && (this_zvs_evt>0.5)) next = 38;  /* L31 -> W_L31_ZVS */\n"
+"  else if ((s==37) && (this_ref_evt<0.5)) next = 4;  /* W_L31_REF -> L1 */\n"
+"  else if ((s==38) && (this_zvs_evt<0.5)) next = 12;  /* W_L31_ZVS -> L123_P3"
+" */\n"
+"  else if ((s==10) && (this_ref_evt>0.5)) next = 39;  /* L123_P1 -> W_L123_P1"
+"_REF */\n"
+"  else if ((s==39) && (this_ref_evt<0.5)) next = 8;  /* W_L123_P1_REF -> L23 "
+"*/\n"
+"  else if ((s==11) && (this_ref_evt>0.5)) next = 40;  /* L123_P2 -> W_L123_P2"
+"_REF */\n"
+"  else if ((s==40) && (this_ref_evt<0.5)) next = 9;  /* W_L123_P2_REF -> L31 "
+"*/\n"
+"  else if ((s==12) && (this_ref_evt>0.5)) next = 41;  /* L123_P3 -> W_L123_P3"
+"_REF */\n"
+"  else if ((s==41) && (this_ref_evt<0.5)) next = 7;  /* W_L123_P3_REF -> L12 "
+"*/\n"
+"\n"
+"  /* Count a completed overlap iteration exactly at its U->LO transition. */"
+"\n"
+"  if (next!=s) {\n"
+"    if ((s>=63 && s<=65) && (next>=50 && next<=52) && D_OL_COUNT<200.) D_OL_C"
+"OUNT += 1.;\n"
+"    if ((s>=83 && s<=85) && (next>=70 && next<=72) && D_OL2_COUNT<200.) D_OL2"
+"_COUNT += 1.;\n"
+"    D_STATE = next;\n"
+"    D_STATE_ENTER = now;\n"
+"  }\n"
+"\n"
+"  /* Re-arm after leaving an overlap, with the same monitored-voltage bands. "
+"*/\n"
+"  if ((int)(D_STATE+0.5)<50 && D_OL_COUNT>0. && fabs(mon1-b1)>OL_REARM_BAND) "
+"D_OL_COUNT=0.;\n"
+"  if (!((int)(D_STATE+0.5)>=70 && (int)(D_STATE+0.5)<=85) && D_OL2_COUNT>0. &"
+"& fabs(mon2-b2)>OL2_REARM_BAND) D_OL2_COUNT=0.;\n"
+"\n"
+"  /* Diagnostic overlap session length. */\n"
+"  if (D_STATE>=50 && D_STATE<=65) {if (D_OL_SESSION_START<0.) D_OL_SESSION_ST"
+"ART=now;}\n"
+"  else D_OL_SESSION_START=-1.;\n"
+"  if (D_STATE>=70 && D_STATE<=85) {if (D_OL2_SESSION_START<0.) D_OL2_SESSION_"
+"START=now;}\n"
+"  else D_OL2_SESSION_START=-1.;\n"
+"\n"
+"  /* Update gate requests and their onset timestamps. H/L polarity mapping\n"
+"   * is the same XOR mapping as LTspice v4; six timing paths are independent."
+" */\n"
+"  for (int pair=1; pair<=3; ++pair) {\n"
+"    int low = plecs_req_low(pair,(int)(D_STATE+0.5));\n"
+"    int high = !low;\n"
+"    int h = neg ? low:high;\n"
+"    int l = neg ? high:low;\n"
+"    if (!active) {h=0;l=0;}\n"
+"    switch (pair) {\n"
+"      case 1:\n"
+"        if (h && !D_PREV_REQ1H) D_REQ1H_ON_START=now;\n"
+"        if (l && !D_PREV_REQ1L) D_REQ1L_ON_START=now;\n"
+"        D_PREV_REQ1H=h;\n"
+"        D_PREV_REQ1L=l;\n"
+"        break;\n"
+"      case 2:\n"
+"        if (h && !D_PREV_REQ2H) D_REQ2H_ON_START=now;\n"
+"        if (l && !D_PREV_REQ2L) D_REQ2L_ON_START=now;\n"
+"        D_PREV_REQ2H=h;\n"
+"        D_PREV_REQ2L=l;\n"
+"        break;\n"
+"      case 3:\n"
+"        if (h && !D_PREV_REQ3H) D_REQ3H_ON_START=now;\n"
+"        if (l && !D_PREV_REQ3L) D_REQ3L_ON_START=now;\n"
+"        D_PREV_REQ3H=h;\n"
+"        D_PREV_REQ3L=l;\n"
+"        break;\n"
+"    }\n"
+"  }\n"
+"\n"
+"  /* Schedule precise time-driven transitions; continuous ZC signals handle\n"
+"   * all input-dependent thresholds. Required for T_EVENT and nanosecond dwel"
+"l. */\n"
+"  double hit=DBL_MAX;\n"
+"  if (next!=s) plecs_deadline(&hit,now+FSM_POST_TICK,now);\n"
+"  const int new_s=(int)(D_STATE+0.5);\n"
+"  const double start=D_STATE_ENTER;\n"
+"  if (new_s<=12) plecs_deadline(&hit,start+T_WD,now);\n"
+"  if ((new_s>=50 && new_s<=52) || (new_s>=60 && new_s<=62)) plecs_deadline(&h"
+"it,start+OL_MIDTIME,now);\n"
+"  if ((new_s>=53 && new_s<=55) || (new_s>=63 && new_s<=65)) {\n"
+"    plecs_deadline(&hit,start+OL_MIN_TIME,now);\n"
+"    plecs_deadline(&hit,start+OL_MAX_TIME,now);\n"
+"  }\n"
+"  if ((new_s>=70 && new_s<=72) || (new_s>=80 && new_s<=82)) plecs_deadline(&h"
+"it,start+OL2_MIDTIME,now);\n"
+"  if ((new_s>=73 && new_s<=75) || (new_s>=83 && new_s<=85)) {\n"
+"    plecs_deadline(&hit,start+OL2_MIN_TIME,now);\n"
+"    plecs_deadline(&hit,start+OL2_MAX_TIME,now);\n"
+"  }\n"
+"  if (D_REF_UNTIL>now) plecs_deadline(&hit,D_REF_UNTIL,now);\n"
+"  if (D_ZVS_UNTIL>now) plecs_deadline(&hit,D_ZVS_UNTIL,now);\n"
+"  if (safe1up && D_SAFE1_UP_START>=0.) plecs_deadline(&hit,D_SAFE1_UP_START+O"
+"L_EXIT_HOLD,now);\n"
+"  if (safe1dn && D_SAFE1_DN_START>=0.) plecs_deadline(&hit,D_SAFE1_DN_START+O"
+"L_EXIT_HOLD,now);\n"
+"  if (safe2up && D_SAFE2_UP_START>=0.) plecs_deadline(&hit,D_SAFE2_UP_START+O"
+"L2_EXIT_HOLD,now);\n"
+"  if (safe2dn && D_SAFE2_DN_START>=0.) plecs_deadline(&hit,D_SAFE2_DN_START+O"
+"L2_EXIT_HOLD,now);\n"
+"  if (new_s>=50 && new_s<=85) {\n"
+"    plecs_deadline(&hit,start+OL_EXIT_SETTLE,now);\n"
+"    plecs_deadline(&hit,start+OL2_EXIT_SETTLE,now);\n"
+"  }\n"
+"  if (D_PREV_REQ1H>0.5) plecs_deadline(&hit,D_REQ1H_ON_START+TDT,now);\n"
+"  if (D_PREV_REQ1L>0.5) plecs_deadline(&hit,D_REQ1L_ON_START+TDT,now);\n"
+"  if (D_PREV_REQ2H>0.5) plecs_deadline(&hit,D_REQ2H_ON_START+TDT,now);\n"
+"  if (D_PREV_REQ2L>0.5) plecs_deadline(&hit,D_REQ2L_ON_START+TDT,now);\n"
+"  if (D_PREV_REQ3H>0.5) plecs_deadline(&hit,D_REQ3H_ON_START+TDT,now);\n"
+"  if (D_PREV_REQ3L>0.5) plecs_deadline(&hit,D_REQ3L_ON_START+TDT,now);\n"
+"  NextSampleHit=hit;\n"
+"}\n"
+        Show          off
+      }
+      Parameter {
+        Variable      "DerivativeFcn"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "TerminateFcn"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "StoreCustomStateFcn"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "RestoreCustomStateFcn"
+        Value         ""
+        Show          off
+      }
+    }
+    Component {
+      Type          Constant
+      Name          "Lg_value"
+      Show          on
+      Position      [775, 1195]
+      Direction     right
+      Flipped       off
+      LabelPosition west
+      Frame         [-75, -10; 75, 10]
+      Parameter {
+        Variable      "Value"
+        Value         "Lg"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataType"
+        Value         "10"
+        Show          off
+      }
+    }
+    Component {
+      Type          Constant
+      Name          "Lb_value"
+      Show          on
+      Position      [775, 1215]
+      Direction     right
+      Flipped       off
+      LabelPosition west
+      Frame         [-75, -10; 75, 10]
+      Parameter {
+        Variable      "Value"
+        Value         "Lb"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataType"
+        Value         "10"
+        Show          off
+      }
+    }
+    Component {
+      Type          Constant
+      Name          "Izvs_value"
+      Show          on
+      Position      [775, 1175]
+      Direction     right
+      Flipped       off
+      LabelPosition west
+      Frame         [-75, -10; 75, 10]
+      Parameter {
+        Variable      "Value"
+        Value         "Izvs"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataType"
+        Value         "10"
+        Show          off
+      }
+    }
+    Component {
+      Type          SineGenerator
+      Name          "Iref_value"
+      Show          on
+      Position      [495, 1110]
+      Direction     right
+      Flipped       off
+      LabelPosition west
+      Parameter {
+        Variable      "Amplitude"
+        Value         "35"
+        Show          off
+      }
+      Parameter {
+        Variable      "Bias"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "Frequency"
+        Value         "F"
+        Show          off
+      }
+      Parameter {
+        Variable      "Phase"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "Units"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From10"
+      Show          off
+      Position      [720, 1090]
+      Direction     right
+      Flipped       off
+      LabelPosition north
+      Parameter {
+        Variable      "Tag"
+        Value         "Vdc"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "CustomMessage"
+        Value         ""
+        Show          off
+        Evaluate      on
+      }
+      Parameter {
+        Variable      "HighlightLevel"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From17"
+      Show          off
+      Position      [775, 970]
+      Direction     right
+      Flipped       off
+      LabelPosition north
+      Parameter {
+        Variable      "Tag"
+        Value         "Vac_sense"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "CustomMessage"
+        Value         ""
+        Show          off
+        Evaluate      on
+      }
+      Parameter {
+        Variable      "HighlightLevel"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto15"
+      Show          off
+      Position      [900, 970]
+      Direction     left
+      Flipped       on
+      LabelPosition north
+      Parameter {
+        Variable      "Tag"
+        Value         "v_ac"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "3"
+        Show          off
+      }
+      Parameter {
+        Variable      "CustomMessage"
+        Value         ""
+        Show          off
+        Evaluate      on
+      }
+      Parameter {
+        Variable      "HighlightLevel"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Gain
+      Name          "Gain"
+      Show          off
+      Position      [830, 970]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "K"
+        Value         "303"
+        Show          on
+      }
+      Parameter {
+        Variable      "Multiplication"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "OutputDataType"
+        Value         "10"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataTypeOverflowMode"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "GainDataType"
+        Value         "11"
+        Show          off
+      }
+    }
+    Component {
+      Type          Gain
+      Name          "Gain2"
+      Show          off
+      Position      [775, 1090]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "K"
+        Value         "303/2"
+        Show          on
+      }
+      Parameter {
+        Variable      "Multiplication"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "OutputDataType"
+        Value         "10"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataTypeOverflowMode"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "GainDataType"
+        Value         "11"
+        Show          off
+      }
+    }
+    Component {
+      Type          Gain
+      Name          "Gain3"
+      Show          off
+      Position      [665, 1100]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "K"
+        Value         "1000/33"
+        Show          on
+      }
+      Parameter {
+        Variable      "Multiplication"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "OutputDataType"
+        Value         "10"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataTypeOverflowMode"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "GainDataType"
+        Value         "11"
+        Show          off
+      }
+    }
+    Component {
+      Type          Reference
+      SrcComponent  "Components/Control/Discontinuous/Dead Zone"
+      Name          "Dead Zone"
+      Show          off
+      Position      [870, 1300]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-15, -15; 15, 15]
+      Parameter {
+        Variable      "lower"
+        Value         "-10"
+        Show          off
+      }
+      Parameter {
+        Variable      "upper"
+        Value         "+10"
+        Show          off
+      }
+      Terminal {
+        Type          Input
+        Position      [-15, 0]
+        Direction     left
+      }
+      Terminal {
+        Type          Output
+        Position      [19, 0]
+        Direction     right
+      }
+    }
+    Component {
+      Type          ConstantRelationalOperator
+      Name          "Vac+_sig"
+      Show          off
+      Position      [975, 1270]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Frame         [-20, -10; 20, 10]
+      Parameter {
+        Variable      "Operator"
+        Value         "6"
+        Show          off
+      }
+      Parameter {
+        Variable      "Threshold"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          ConstantRelationalOperator
+      Name          "Vac-_sig"
+      Show          off
+      Position      [975, 1325]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Frame         [-20, -10; 20, 10]
+      Parameter {
+        Variable      "Operator"
+        Value         "3"
+        Show          off
+      }
+      Parameter {
+        Variable      "Threshold"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From11"
+      Show          off
+      Position      [830, 1300]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "v_ac"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "CustomMessage"
+        Value         ""
+        Show          off
+        Evaluate      on
+      }
+      Parameter {
+        Variable      "HighlightLevel"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto19"
+      Show          off
+      Position      [1015, 1270]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "Vac_sig+"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "3"
+        Show          off
+      }
+      Parameter {
+        Variable      "CustomMessage"
+        Value         ""
+        Show          off
+        Evaluate      on
+      }
+      Parameter {
+        Variable      "HighlightLevel"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto20"
+      Show          off
+      Position      [1015, 1325]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "Vac_sig-"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "3"
+        Show          off
+      }
+      Parameter {
+        Variable      "CustomMessage"
+        Value         ""
+        Show          off
+        Evaluate      on
+      }
+      Parameter {
+        Variable      "HighlightLevel"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Voltmeter
+      Name          "SWN"
+      Show          on
+      Position      [715, 270]
+      Direction     up
+      Flipped       off
+      LabelPosition west
+    }
+    Component {
+      Type          Ground
+      Name          "Ground2"
+      Show          off
+      Position      [715, 310]
+      Direction     up
+      Flipped       off
+      LabelPosition east
+    }
+    Component {
+      Type          Goto
+      Name          "Goto16"
+      Show          off
+      Position      [745, 270]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "SWN_0"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "CustomMessage"
+        Value         ""
+        Show          off
+        Evaluate      on
+      }
+      Parameter {
+        Variable      "HighlightLevel"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From15"
+      Show          off
+      Position      [830, 1080]
+      Direction     right
+      Flipped       off
+      LabelPosition north
+      Parameter {
+        Variable      "Tag"
+        Value         "SWN_0"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "CustomMessage"
+        Value         ""
+        Show          off
+        Evaluate      on
+      }
+      Parameter {
+        Variable      "HighlightLevel"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Voltmeter
+      Name          "LbCb"
+      Show          on
+      Position      [915, 400]
+      Direction     up
+      Flipped       off
+      LabelPosition west
+    }
+    Component {
+      Type          Ground
+      Name          "Ground3"
+      Show          off
+      Position      [915, 430]
+      Direction     up
+      Flipped       off
+      LabelPosition east
+    }
+    Component {
+      Type          Goto
+      Name          "Goto17"
+      Show          off
+      Position      [965, 400]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "LC_0"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "CustomMessage"
+        Value         ""
+        Show          off
+        Evaluate      on
+      }
+      Parameter {
+        Variable      "HighlightLevel"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From18"
+      Show          off
+      Position      [900, 1070]
+      Direction     right
+      Flipped       off
+      LabelPosition north
+      Parameter {
+        Variable      "Tag"
+        Value         "LC_0"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "CustomMessage"
+        Value         ""
+        Show          off
+        Evaluate      on
+      }
+      Parameter {
+        Variable      "HighlightLevel"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Voltmeter
+      Name          "AC_abs"
+      Show          on
+      Position      [240, 285]
+      Direction     left
+      Flipped       on
+      LabelPosition south
+    }
+    Component {
+      Type          Ground
+      Name          "Ground5"
+      Show          off
+      Position      [205, 310]
+      Direction     up
+      Flipped       off
+      LabelPosition east
+    }
+    Component {
+      Type          Goto
+      Name          "Goto21"
+      Show          off
+      Position      [265, 255]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "L_0"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "CustomMessage"
+        Value         ""
+        Show          off
+        Evaluate      on
+      }
+      Parameter {
+        Variable      "HighlightLevel"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From19"
+      Show          off
+      Position      [830, 1060]
+      Direction     right
+      Flipped       off
+      LabelPosition north
+      Parameter {
+        Variable      "Tag"
+        Value         "L_0"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "CustomMessage"
+        Value         ""
+        Show          off
+        Evaluate      on
+      }
+      Parameter {
+        Variable      "HighlightLevel"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto18"
+      Show          off
+      Position      [1130, 1020]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM1H_sig"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "3"
+        Show          off
+      }
+      Parameter {
+        Variable      "CustomMessage"
+        Value         ""
+        Show          off
+        Evaluate      on
+      }
+      Parameter {
+        Variable      "HighlightLevel"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto22"
+      Show          off
+      Position      [1130, 1050]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM1L_sig"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "3"
+        Show          off
+      }
+      Parameter {
+        Variable      "CustomMessage"
+        Value         ""
+        Show          off
+        Evaluate      on
+      }
+      Parameter {
+        Variable      "HighlightLevel"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto23"
+      Show          off
+      Position      [1130, 1075]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM2H_sig"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "3"
+        Show          off
+      }
+      Parameter {
+        Variable      "CustomMessage"
+        Value         ""
+        Show          off
+        Evaluate      on
+      }
+      Parameter {
+        Variable      "HighlightLevel"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto24"
+      Show          off
+      Position      [1130, 1115]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM3H_sig"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "3"
+        Show          off
+      }
+      Parameter {
+        Variable      "CustomMessage"
+        Value         ""
+        Show          off
+        Evaluate      on
+      }
+      Parameter {
+        Variable      "HighlightLevel"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto25"
+      Show          off
+      Position      [1130, 1135]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM3L_sig"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "3"
+        Show          off
+      }
+      Parameter {
+        Variable      "CustomMessage"
+        Value         ""
+        Show          off
+        Evaluate      on
+      }
+      Parameter {
+        Variable      "HighlightLevel"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Goto
+      Name          "Goto26"
+      Show          off
+      Position      [1130, 1095]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "PWM2L_sig"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "3"
+        Show          off
+      }
+      Parameter {
+        Variable      "CustomMessage"
+        Value         ""
+        Show          off
+        Evaluate      on
+      }
+      Parameter {
+        Variable      "HighlightLevel"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          DCVoltageSource
+      Name          "V_dc"
+      Show          on
+      Position      [1380, 250]
+      Direction     down
+      Flipped       on
+      LabelPosition east
+      Parameter {
+        Variable      "V"
+        Value         "(1/3)*Vout"
+        Show          off
+      }
+    }
+    Component {
+      Type          DCVoltageSource
+      Name          "V_dc1"
+      Show          on
+      Position      [1455, 250]
+      Direction     down
+      Flipped       on
+      LabelPosition east
+      Parameter {
+        Variable      "V"
+        Value         "(2/3)*Vout"
+        Show          off
+      }
+    }
+    Component {
+      Type          Capacitor
+      Name          "C2"
+      Show          off
+      Position      [715, 440]
+      Direction     down
+      Flipped       on
+      LabelPosition west
+      Parameter {
+        Variable      "C"
+        Value         "3.3e-6"
+        Show          on
+      }
+      Parameter {
+        Variable      "v_init"
+        Value         "0"
+        Show          off
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "R1"
+      Show          off
+      Position      [715, 400]
+      Direction     up
+      Flipped       off
+      LabelPosition east
+      Parameter {
+        Variable      "R"
+        Value         "1"
+        Show          on
+      }
+    }
+    Component {
+      Type          DCVoltageSource
+      Name          "V_dc2"
+      Show          on
+      Position      [1615, 250]
+      Direction     down
+      Flipped       on
+      LabelPosition east
+      Parameter {
+        Variable      "V"
+        Value         "Vout"
+        Show          off
+      }
+    }
+    Component {
+      Type          From
+      Name          "From20"
+      Show          off
+      Position      [610, 1100]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Tag"
+        Value         "SWN_current"
+        Show          off
+      }
+      Parameter {
+        Variable      "Visibility"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "NoMatchingCounterpartAction"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "CustomMessage"
+        Value         ""
+        Show          off
+        Evaluate      on
+      }
+      Parameter {
+        Variable      "HighlightLevel"
+        Value         "0"
+        Show          off
+      }
+    }
     Connection {
       Type          Wire
       SrcComponent  "EPC GaN FET6"
       SrcTerminal   3
       Points        [1180, 90; 1295, 90]
       Branch {
-        Points        [1425, 90]
+        Points        [1615, 90]
         Branch {
-          Points        [1510, 90]
+          Points        [1660, 90]
           Branch {
-            Points        [1770, 90]
+            Points        [1750, 90]
             Branch {
-              Points        [1880, 90]
-              DstComponent  "S7"
-              DstTerminal   1
+              Points        [2010, 90]
+              Branch {
+                Points        [2120, 90]
+                DstComponent  "S7"
+                DstTerminal   1
+              }
+              Branch {
+                DstComponent  "Current_sense_circuit1"
+                DstTerminal   2
+              }
             }
             Branch {
-              DstComponent  "Current_sense_circuit1"
+              DstComponent  "Vout_sense"
               DstTerminal   2
             }
           }
           Branch {
-            DstComponent  "Vout_sense"
-            DstTerminal   2
+            DstComponent  "Bulk_caps_noESL"
+            DstTerminal   1
           }
         }
         Branch {
-          DstComponent  "Bulk_caps_noESL"
+          DstComponent  "V_dc2"
           DstTerminal   1
         }
       }
@@ -45591,14 +47415,21 @@ Plecs {
         DstTerminal   1
       }
       Branch {
-        Points        [855, 250]
+        Points        [715, 250]
         Branch {
-          DstComponent  "Current_sense_circuit2"
-          DstTerminal   2
+          Points        [855, 250]
+          Branch {
+            DstComponent  "Current_sense_circuit2"
+            DstTerminal   2
+          }
+          Branch {
+            DstComponent  "L3"
+            DstTerminal   2
+          }
         }
         Branch {
-          DstComponent  "L3"
-          DstTerminal   2
+          DstComponent  "SWN"
+          DstTerminal   1
         }
       }
     }
@@ -45624,8 +47455,15 @@ Plecs {
       }
       Branch {
         Points        [1330, 190]
-        DstComponent  "CF2_noESL"
-        DstTerminal   1
+        Branch {
+          DstComponent  "CF2_noESL"
+          DstTerminal   1
+        }
+        Branch {
+          Points        [1380, 190]
+          DstComponent  "V_dc"
+          DstTerminal   1
+        }
       }
     }
     Connection {
@@ -45650,8 +47488,15 @@ Plecs {
       }
       Branch {
         Points        [1330, 300]
-        DstComponent  "CF2_noESL"
-        DstTerminal   2
+        Branch {
+          DstComponent  "CF2_noESL"
+          DstTerminal   2
+        }
+        Branch {
+          Points        [1380, 300]
+          DstComponent  "V_dc"
+          DstTerminal   2
+        }
       }
     }
     Connection {
@@ -45664,9 +47509,16 @@ Plecs {
         DstTerminal   1
       }
       Branch {
-        Points        [1395, 140]
-        DstComponent  "CF1_noESL"
-        DstTerminal   1
+        Points        [1455, 140]
+        Branch {
+          Points        [1555, 140]
+          DstComponent  "CF1_noESL"
+          DstTerminal   1
+        }
+        Branch {
+          DstComponent  "V_dc1"
+          DstTerminal   1
+        }
       }
       Branch {
         Points        [1180, 140]
@@ -45701,9 +47553,16 @@ Plecs {
         DstTerminal   1
       }
       Branch {
-        Points        [1395, 350]
-        DstComponent  "CF1_noESL"
-        DstTerminal   2
+        Points        [1455, 350]
+        Branch {
+          Points        [1555, 350]
+          DstComponent  "CF1_noESL"
+          DstTerminal   2
+        }
+        Branch {
+          DstComponent  "V_dc1"
+          DstTerminal   2
+        }
       }
     }
     Connection {
@@ -45731,20 +47590,27 @@ Plecs {
         }
       }
       Branch {
-        Points        [855, 480]
+        Points        [715, 480]
         Branch {
-          Points        [1880, 480; 1880, 380]
+          Points        [855, 480]
           Branch {
-            DstComponent  "S8"
-            DstTerminal   1
+            Points        [2120, 480; 2120, 380]
+            Branch {
+              DstComponent  "S8"
+              DstTerminal   1
+            }
+            Branch {
+              DstComponent  "S7"
+              DstTerminal   2
+            }
           }
           Branch {
-            DstComponent  "S7"
+            DstComponent  "C1"
             DstTerminal   2
           }
         }
         Branch {
-          DstComponent  "C1"
+          DstComponent  "C2"
           DstTerminal   2
         }
       }
@@ -45764,27 +47630,34 @@ Plecs {
       Branch {
         Points        [1350, 420]
         Branch {
-          Points        [1425, 420]
+          Points        [1615, 420]
           Branch {
-            Points        [1510, 420]
+            Points        [1660, 420]
             Branch {
-              Points        [1770, 420]
+              Points        [1750, 420]
               Branch {
-                DstComponent  "Load"
-                DstTerminal   2
+                Points        [2010, 420]
+                Branch {
+                  DstComponent  "Load"
+                  DstTerminal   2
+                }
+                Branch {
+                  DstComponent  "S8"
+                  DstTerminal   2
+                }
               }
               Branch {
-                DstComponent  "S8"
-                DstTerminal   2
+                DstComponent  "Vout_sense"
+                DstTerminal   3
               }
             }
             Branch {
-              DstComponent  "Vout_sense"
-              DstTerminal   3
+              DstComponent  "Bulk_caps_noESL"
+              DstTerminal   2
             }
           }
           Branch {
-            DstComponent  "Bulk_caps_noESL"
+            DstComponent  "V_dc2"
             DstTerminal   2
           }
         }
@@ -45985,9 +47858,17 @@ Plecs {
         DstTerminal   1
       }
       Branch {
-        Points        [255, 340]
-        DstComponent  "EMI_equivalent"
-        DstTerminal   4
+        Points        [295, 340]
+        Branch {
+          Points        [255, 340]
+          DstComponent  "EMI_equivalent"
+          DstTerminal   4
+        }
+        Branch {
+          Points        [295, 285]
+          DstComponent  "AC_abs"
+          DstTerminal   1
+        }
       }
       Branch {
         Points        [350, 340]
@@ -46276,7 +48157,7 @@ Plecs {
       Type          HeatPipe
       SrcComponent  "Rth1"
       SrcTerminal   1
-      Points        [1995, 400]
+      Points        [2235, 400]
       Branch {
         DstComponent  "ThmG3"
         DstTerminal   1
@@ -46301,7 +48182,7 @@ Plecs {
       Type          HeatPipe
       SrcComponent  "T1"
       SrcTerminal   1
-      Points        [2065, 270; 1995, 270]
+      Points        [2305, 270; 2235, 270]
       Branch {
         DstComponent  "Rth2"
         DstTerminal   2
@@ -46315,7 +48196,7 @@ Plecs {
       Type          HeatPipe
       SrcComponent  "Rth4"
       SrcTerminal   1
-      Points        [1995, 135]
+      Points        [2235, 135]
       Branch {
         DstComponent  "Rth3"
         DstTerminal   2
@@ -46366,13 +48247,6 @@ Plecs {
     }
     Connection {
       Type          Wire
-      SrcComponent  "L3"
-      SrcTerminal   1
-      DstComponent  "C1"
-      DstTerminal   1
-    }
-    Connection {
-      Type          Wire
       SrcComponent  "Current_sense_circuit2"
       SrcTerminal   3
       DstComponent  "Am1"
@@ -46386,6 +48260,284 @@ Plecs {
       DstComponent  "Goto14"
       DstTerminal   1
     }
+    Connection {
+      Type          Signal
+      SrcComponent  "From17"
+      SrcTerminal   1
+      DstComponent  "Gain"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From10"
+      SrcTerminal   1
+      DstComponent  "Gain2"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From20"
+      SrcTerminal   1
+      DstComponent  "Gain3"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From11"
+      SrcTerminal   1
+      DstComponent  "Dead Zone"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Dead Zone"
+      SrcTerminal   2
+      Points        [920, 1300]
+      Branch {
+        Points        [920, 1270]
+        DstComponent  "Vac+_sig"
+        DstTerminal   1
+      }
+      Branch {
+        Points        [920, 1325]
+        DstComponent  "Vac-_sig"
+        DstTerminal   1
+      }
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Vac+_sig"
+      SrcTerminal   2
+      DstComponent  "Goto19"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Vac-_sig"
+      SrcTerminal   2
+      DstComponent  "Goto20"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "SWN"
+      SrcTerminal   2
+      DstComponent  "Ground2"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "SWN"
+      SrcTerminal   3
+      DstComponent  "Goto16"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "L3"
+      SrcTerminal   1
+      Points        [855, 380]
+      Branch {
+        DstComponent  "C1"
+        DstTerminal   1
+      }
+      Branch {
+        DstComponent  "LbCb"
+        DstTerminal   1
+      }
+      Branch {
+        DstComponent  "R1"
+        DstTerminal   1
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "Ground3"
+      SrcTerminal   1
+      DstComponent  "LbCb"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "LbCb"
+      SrcTerminal   3
+      DstComponent  "Goto17"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "Ground5"
+      SrcTerminal   1
+      Points        [205, 285]
+      DstComponent  "AC_abs"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "AC_abs"
+      SrcTerminal   3
+      Points        [240, 255]
+      DstComponent  "Goto21"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "iTCM_FSM_AC"
+      SrcTerminal   11
+      Points        [1060, 1065; 1060, 1020]
+      DstComponent  "Goto18"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "iTCM_FSM_AC"
+      SrcTerminal   12
+      Points        [1065, 1075; 1065, 1050]
+      DstComponent  "Goto22"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "iTCM_FSM_AC"
+      SrcTerminal   13
+      Points        [1070, 1085; 1070, 1075]
+      DstComponent  "Goto23"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "iTCM_FSM_AC"
+      SrcTerminal   14
+      DstComponent  "Goto26"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "iTCM_FSM_AC"
+      SrcTerminal   15
+      Points        [1060, 1105; 1060, 1115]
+      DstComponent  "Goto24"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "iTCM_FSM_AC"
+      SrcTerminal   16
+      Points        [1055, 1115; 1055, 1135]
+      DstComponent  "Goto25"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Gain"
+      SrcTerminal   2
+      Points        [865, 970]
+      Branch {
+        DstComponent  "Goto15"
+        DstTerminal   1
+      }
+      Branch {
+        Points        [865, 1050]
+        DstComponent  "iTCM_FSM_AC"
+        DstTerminal   1
+      }
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From19"
+      SrcTerminal   1
+      DstComponent  "iTCM_FSM_AC"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From18"
+      SrcTerminal   1
+      DstComponent  "iTCM_FSM_AC"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "From15"
+      SrcTerminal   1
+      DstComponent  "iTCM_FSM_AC"
+      DstTerminal   4
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Gain2"
+      SrcTerminal   2
+      DstComponent  "iTCM_FSM_AC"
+      DstTerminal   5
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Gain3"
+      SrcTerminal   2
+      DstComponent  "iTCM_FSM_AC"
+      DstTerminal   6
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Iref_value"
+      SrcTerminal   1
+      DstComponent  "iTCM_FSM_AC"
+      DstTerminal   7
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Izvs_value"
+      SrcTerminal   1
+      Points        [895, 1175; 895, 1120]
+      DstComponent  "iTCM_FSM_AC"
+      DstTerminal   8
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Lg_value"
+      SrcTerminal   1
+      Points        [900, 1195; 900, 1130]
+      DstComponent  "iTCM_FSM_AC"
+      DstTerminal   9
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Lb_value"
+      SrcTerminal   1
+      Points        [905, 1215; 905, 1140]
+      DstComponent  "iTCM_FSM_AC"
+      DstTerminal   10
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "R1"
+      SrcTerminal   2
+      DstComponent  "C2"
+      DstTerminal   1
+    }
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">INPUT PORTS (top to bot"
+"tom)</p>\n<p align=\"center\">0  V_GRID_LN    [V]   physical V(L,N)</p>\n<p a"
+"lign=\"center\">1  V_L0         [V]   V(L,DC-)</p>\n<p align=\"center\">2  V_"
+"LC0        [V]   V(LC,DC-)</p>\n<p align=\"center\">3  V_SWN0       [V]   V(S"
+"WN,DC-)</p>\n<p align=\"center\">4  V_DC         [V]   DC-link voltage</p>\n<"
+"p align=\"center\">5  I_LEG        [A]   I(Lg)-I(Lb)</p>\n<p align=\"center\""
+">6  I_REF        [A]   signed sinusoid</p>\n<p align=\"center\">7  I_ZVS     "
+"   [A]   -10 A (do not invert)</p>\n<p align=\"center\">8  I_LG         [A]  "
+" main inductor</p>\n<p align=\"center\">9  I_LB         [A]   auxiliary induc"
+"tor</p></body></html>"
+      Position      [255, 1175]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">OUTPUT PORTS (top to bo"
+"ttom)</p>\n<p align=\"center\">0  G1H  [0/1]   GaN pair 1 high</p>\n<p align="
+"\"center\">1  G1L  [0/1]   GaN pair 1 low</p>\n<p align=\"center\">2  G2H  [0"
+"/1]   GaN pair 2 high</p>\n<p align=\"center\">3  G2L  [0/1]   GaN pair 2 low"
+"</p>\n<p align=\"center\">4  G3H  [0/1]   GaN pair 3 high</p>\n<p align=\"cen"
+"ter\">5  G3L  [0/1]   GaN pair 3 low</p>\n<p align=\"center\">6  DEBUG       "
+" [39]  diagnostic bus</p></body></html>"
+      Position      [1330, 1280]
+    } 
   }
   Script {
     Name          "Power_sweep"

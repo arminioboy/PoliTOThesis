@@ -1,0 +1,51 @@
+*---------H1---------
+Vgs: (V(u1h_g)-V(s1h))/1V
+Vds: V(out)-V(s1h)
+Id: Ix(U1H:drainin)
+P: (V(out)-V(s1h))*Ix(U1H:drainin)
+*--------------------
+
+*---------H2---------
+Vgs: (V(u2h_g)-V(s2h))/1V
+Vds: V(s1h)-V(s2h)
+Id: Ix(U2H:drainin)
+P: (V(s1h)-V(s2h))*Ix(U2H:drainin)
+*--------------------
+
+*---------H3---------
+Vgs: (V(u3h_g)-V(swn))/1V
+Vds: (V(s2h)-V(swn))
+Id: Ix(u3h:drainin)
+P: (V(s2h)-V(swn))*Ix(u3h:drainin)
+*--------------------
+
+*---------L3---------
+Vgs: (V(u3l_g)-V(s3l))/1V
+Vds: (V(swn)-V(s3l))
+Id: Ix(u3l:drainin)
+P: (V(swn)-V(s3l))*Ix(u3l:drainin)
+*--------------------
+
+*---------L2---------
+Vgs: (V(u2l_g)-V(s2l))/1V
+Vds: (V(s3l)-V(s2l))
+Id: Ix(u2l:drainin)
+P: (V(s3l)-V(s2l))*Ix(u2l:drainin)
+*--------------------
+
+*---------L1---------
+Vgs: V(u1l_g)/1V
+Vds: V(s2l)
+Id: Ix(u1l:drainin)
+P: V(s2l)*Ix(u1l:drainin)
+*--------------------
+
+*----------FB--------
+V(isense)
+V(i_zvs)
+V(vref)
+V(swn)-V(n)
+V(l)-V(n)
+*--------------------
+
+

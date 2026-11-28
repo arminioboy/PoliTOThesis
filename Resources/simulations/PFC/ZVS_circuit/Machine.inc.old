@@ -5,75 +5,43 @@
 * I_ZVS: zvs current thresold, currently does not work for negatives currents
 * I_REF: is an outside signal it is not included in the machine
 * TDT: dead-time
-* T_RISE: emulates gate driver behavior
-* T_FALL: emulates gate driver behavior
+* T_RISE: emulates gate driver behavior(6.5n original)
+* T_FALL: emulates gate driver behavior(4.2n original)
 * T_EVENT: time duration of each event pulse
-* T_BLANK: blanking time interval, make sure that the thresold is actually reached and is not a spurious event, disable THIS comparator for a cetain amount of time, avoids multiple state-advancement on a single event, waits the circuit "to settle" after the state machine change, does NOT influence dead-time
 *====================================================================
 
-.param RSENSE=1m 
-.param I_ZVS=1u
-.param TDT=17n
-.param T_RISE=6.5n
+.param RSENSE=1m
+.param TDT=40n
+.param T_RISE=6.5n  
 .param T_FALL=4.5n
 .param T_EVENT=2n
-.param T_BLANK=100n
 
 
 *====================================================================
 * CURRENT SENSE
-*
-* CS_P and CS_N are the nodes for the differential measure
 *====================================================================
 
 B_ISENSE ISENSE 0 V=V(CS_P,CS_N)/RSENSE
 
 
 *====================================================================
-* REF COMPARATOR
-*
-* ISENSE > IREF ?
+* REF EVENT GENERATOR
 *====================================================================
 
 B_REF_CMP REF_CMP 0 V=if(V(ISENSE)>V(VREF),1,0)
-
-
-*====================================================================
-* ZVS COMPARATOR
-*
-* ISENSE < IZVS ?
-*====================================================================
-
-B_ZVS_CMP ZVS_CMP 0 V=if(V(ISENSE)<{I_ZVS},1,0)
-
-
-*====================================================================
-* REF EVENT GENERATOR
-*
-* generate a pulse that lasts T_EVENT, ignore any succesive event before T_BLANK has elasped
-*====================================================================
-
-B_ENABLE_REF ENABLE_REF 0 V=if(buf(ddt(buf(V(REF_CMP)))) & V(TIMER_REF)>={T_BLANK},1,0)
-
-B_TIMER_REF TIMER_REF 0 V=idt(1,if(time==0,max({T_BLANK},{T_EVENT}),0),V(ENABLE_REF)>0.5)
-
-B_REF_EVT REF_EVT 0 V=if(V(TIMER_REF)<{T_EVENT},1,0)
+B_REF_EVT REF_EVT 0 V=if(V(REF_CMP)>0.5&delay(V(REF_CMP),{T_EVENT})<0.5,1,0)
 
 
 *====================================================================
 * ZVS EVENT GENERATOR
-*
-* generate a pulse that lasts T_EVENT, ignore any succesive event before T_BLANK has elasped
 *====================================================================
 
-B_ENABLE_ZVS ENABLE_ZVS 0 V=if(buf(ddt(buf(V(ZVS_CMP)))) & V(TIMER_ZVS)>={T_BLANK},1,0)
+B_ZVS_CMP ZVS_CMP 0 V=if(V(ISENSE)<V(I_ZVS),1,0)
+B_ZVS_EVT ZVS_EVT 0 V=if(V(ZVS_CMP)>0.5&delay(V(ZVS_CMP),{T_EVENT})<0.5,1,0)
 
-B_TIMER_ZVS TIMER_ZVS 0 V=idt(1,if(time==0,max({T_BLANK},{T_EVENT}),0),V(ENABLE_ZVS)>0.5)
-
-B_ZVS_EVT ZVS_EVT 0 V=if(V(TIMER_ZVS)<{T_EVENT},1,0)
 
 *====================================================================
-* MACHINE DECLARATION
+* STATE MACHINE
 * all states are explicitly delcared to make the machine progresion reliable
 *====================================================================
 
@@ -218,13 +186,13 @@ B_ZVS_EVT ZVS_EVT 0 V=if(V(TIMER_ZVS)<{T_EVENT},1,0)
 *	.rule W_H1_REF H2 V(REF_EVT)<0.5 	REF event reached send machine to new state H2
 *	.rule W_H1_ZVS L1 V(ZVS_EVT)<0.5	ZVS event reached send machine to new state L1
 
+
 *====================================================================
 * RESET
 *====================================================================
 
 .rule RESET_ALL_L W_RESET_REF V(REF_EVT)>0.5
 .rule W_RESET_REF L23 V(REF_EVT)<0.5
-
 
 *====================================================================
 * R0 : 0 L-FET ON
@@ -233,6 +201,7 @@ B_ZVS_EVT ZVS_EVT 0 V=if(V(TIMER_ZVS)<{T_EVENT},1,0)
 *------------------------------
 * H1 : phase 1
 *------------------------------
+
 .rule H1 W_H1_REF V(REF_EVT)>0.5
 .rule H1 W_H1_ZVS V(ZVS_EVT)>0.5
 .rule W_H1_REF H2 V(REF_EVT)<0.5
@@ -356,16 +325,14 @@ B_ZVS_EVT ZVS_EVT 0 V=if(V(TIMER_ZVS)<{T_EVENT},1,0)
 
 
 *====================================================================
-* OUTPUT DECODE
+* OUTPUT DECODER
 *====================================================================
-
 
 *------------------------------
 * 1L
 *------------------------------
 
 .output (REQ1L) state==0|state==4|state==7|state==9|state==10|state==11|state==12|state==22|state==28|state==32|state==34|state==36|state==37|state==38|state==40|state==41
-
 
 *------------------------------
 * 1H
@@ -401,14 +368,14 @@ B_ZVS_EVT ZVS_EVT 0 V=if(V(TIMER_ZVS)<{T_EVENT},1,0)
 
 .output (REQ3H) state==1|state==2|state==3|state==4|state==5|state==7|state==21|state==22|state==23|state==24|state==25|state==27|state==28|state==29|state==31|state==33|state==37|state==41
 
+
 *====================================================================
-* MACHINE STATE READOUT (1mA current source)
+* MACHINE STATE READOUT (1mA output)
 *====================================================================
 
 .output (MACHINE_STATE) state
 
 .endmach
-
 *====================================================================
 * MACHINE OUTPUT READOUT (1V for logic high)
 *====================================================================
@@ -424,7 +391,7 @@ RMACHINE_STATE MACHINE_STATE 0 1k
 
 
 *====================================================================
-* DEAD-TIME GENERATORS
+* DEAD-TIME
 *====================================================================
 
 B_DRV1H DRV1H 0 V=if(V(REQ1H)>0.5&delay(V(REQ1L),{TDT})<0.5,1,0)
@@ -436,19 +403,30 @@ B_DRV2L DRV2L 0 V=if(V(REQ2L)>0.5&delay(V(REQ2H),{TDT})<0.5,1,0)
 B_DRV3H DRV3H 0 V=if(V(REQ3H)>0.5&delay(V(REQ3L),{TDT})<0.5,1,0)
 B_DRV3L DRV3L 0 V=if(V(REQ3L)>0.5&delay(V(REQ3H),{TDT})<0.5,1,0)
 
+*====================================================================
+* GATE DRIVERS SIGNAL READOUT (1V for logic high)
+*====================================================================
+
+R1H_DISP DRV1H 0 1k
+R1L_DISP DRV1L 0 1k
+R2H_DISP DRV2H 0 1k
+R2L_DISP DRV2L 0 1k
+R3H_DISP DRV3H 0 1k
+R3L_DISP DRV3L 0 1k
+
 
 *====================================================================
-* GATE SIGNALS
+* GATE DRIVERS
 *====================================================================
 
-A1H DRV1H 0 0 0 0 0 OUT1H 0 BUF Vhigh=5 Vlow=0 Ref=0.5 Trise={T_RISE} Tfall={T_FALL}
-A1L DRV1L 0 0 0 0 0 OUT1L 0 BUF Vhigh=5 Vlow=0 Ref=0.5 Trise={T_RISE} Tfall={T_FALL}
+A1H DRV1H 0 0 0 0 0 OUT1H 0 BUF Vhigh=5.5 Vlow=0 Ref=0.5 Trise={T_RISE} Tfall={T_FALL}
+A1L DRV1L 0 0 0 0 0 OUT1L 0 BUF Vhigh=5.5 Vlow=0 Ref=0.5 Trise={T_RISE} Tfall={T_FALL}
 
-A2H DRV2H 0 0 0 0 0 OUT2H 0 BUF Vhigh=5 Vlow=0 Ref=0.5 Trise={T_RISE} Tfall={T_FALL}
-A2L DRV2L 0 0 0 0 0 OUT2L 0 BUF Vhigh=5 Vlow=0 Ref=0.5 Trise={T_RISE} Tfall={T_FALL}
+A2H DRV2H 0 0 0 0 0 OUT2H 0 BUF Vhigh=5.5 Vlow=0 Ref=0.5 Trise={T_RISE} Tfall={T_FALL}
+A2L DRV2L 0 0 0 0 0 OUT2L 0 BUF Vhigh=5.5 Vlow=0 Ref=0.5 Trise={T_RISE} Tfall={T_FALL}
 
-A3H DRV3H 0 0 0 0 0 OUT3H 0 BUF Vhigh=5 Vlow=0 Ref=0.5 Trise={T_RISE} Tfall={T_FALL}
-A3L DRV3L 0 0 0 0 0 OUT3L 0 BUF Vhigh=5 Vlow=0 Ref=0.5 Trise={T_RISE} Tfall={T_FALL}
+A3H DRV3H 0 0 0 0 0 OUT3H 0 BUF Vhigh=5.5 Vlow=0 Ref=0.5 Trise={T_RISE} Tfall={T_FALL}
+A3L DRV3L 0 0 0 0 0 OUT3L 0 BUF Vhigh=5.5 Vlow=0 Ref=0.5 Trise={T_RISE} Tfall={T_FALL}
 
 
 *====================================================================
@@ -461,5 +439,5 @@ BG1L G1L 0 V=V(OUT1L)
 BG2H G2H S2H V=V(OUT2H)
 BG2L G2L S2L V=V(OUT2L)
 
-BG3H G3H S3H V=V(OUT3H)
+BG3H G3H SWN V=V(OUT3H)
 BG3L G3L S3L V=V(OUT3L)

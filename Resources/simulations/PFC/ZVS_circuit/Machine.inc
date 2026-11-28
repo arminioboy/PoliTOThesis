@@ -11,7 +11,7 @@
 *====================================================================
 
 .param RSENSE=1m
-.param TDT=31n
+.param TDT=40n
 .param T_RISE=6.5n  
 .param T_FALL=4.5n
 .param T_EVENT=2n
@@ -274,7 +274,6 @@ B_ZVS_EVT ZVS_EVT 0 V=if(V(ZVS_CMP)>0.5&delay(V(ZVS_CMP),{T_EVENT})<0.5,1,0)
 .rule L12 W_L12_ZVS V(ZVS_EVT)>0.5
 .rule W_L12_REF L2 V(REF_EVT)<0.5
 .rule W_L12_ZVS L123_P1 V(ZVS_EVT)<0.5
-
 
 *------------------------------
 * L23 : R2, phase 2

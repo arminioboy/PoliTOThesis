@@ -1,0 +1,13 @@
+Method:gear
+Solver:alternate
+Matrix compiler:object code
+Thread priority:high
+Gmin: 1e-12
+Abstol: 1e-12
+Reltol: 0.001
+Chgtol: 1e-14
+Trtol: 2
+Voltol: 1e-6
+Sstol: 0.001
+MinDeltaGmin: 0.0001
+No Bypass

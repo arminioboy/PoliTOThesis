@@ -1,0 +1,118 @@
+/* PLECS C-Script / Output function. Do not update discrete state here. */
+{
+  const double now = CurrentTime;
+  const int s = (int)(D_STATE + 0.5);
+  const double age = MAX(0., now-D_STATE_ENTER);
+  double pol,vin,cb,vswn,ileg,ref,zvs_phys;
+  plecs_norm(&pol,&vin,&cb,&vswn,&ileg,&ref,&zvs_phys);
+  const int neg = pol < 0.0;
+  const int active = !(AC_BLANK_ENABLE && fabs(IN_V_GRID_LN) < AC_ZERO_V);
+  const double veq = (LB_H*vin+LG_H*cb)/(LG_H+LB_H);
+  const double b1 = plecs_first_bound(0);
+  const double b2 = plecs_first_bound(1);
+  const double mon1 = OL_USE_VEQ ? veq: vin;
+  const double mon2 = OL2_USE_VEQ ? veq: vin;
+  const int ol_window = OL_ENABLE && active && vin>0. && fabs(mon1-b1)<OL_ENTRY_BAND;
+  const int ol2_window = OL2_ENABLE && active && vin>0. && fabs(mon2-b2)<OL2_ENTRY_BAND;
+  const int ol1_active = s>=50 && s<=65;
+  const int ol2_active = s>=70 && s<=85;
+  const int safe1up = OL_ENABLE && active && veq>b1+OL_EXIT_BAND && vin>b1+OL_GRID_MARGIN && fabs(cb-vin)<OL_ERR_MAX;
+  const int safe1dn = OL_ENABLE && active && veq<b1-OL_EXIT_BAND && vin<b1-OL_GRID_MARGIN && fabs(cb-vin)<OL_ERR_MAX;
+  const int safe2up = OL2_ENABLE && active && veq>b2+OL2_EXIT_BAND && vin>b2+OL2_GRID_MARGIN && fabs(cb-vin)<OL2_ERR_MAX;
+  const int safe2dn = OL2_ENABLE && active && veq<b2-OL2_EXIT_BAND && vin<b2-OL_GRID_MARGIN && fabs(cb-vin)<OL2_ERR_MAX;
+  const double t_ref = plecs_tref(ref,ileg,veq,vswn);
+  const double t_zvs = plecs_tzvs(IN_I_ZVS,ileg,veq,vswn);
+  const int cmp_ref = ileg > ref;
+  const int cmp_zvs = ileg < IN_I_ZVS;
+  const int wd_expired = WD_ENABLE && (s<20) && age>=T_WD && active;
+  const int wd_ref = wd_expired && (s==0 || (s>=10 && s<=12) || (s>=4 && s<=9 && ileg>=0.));
+  const int wd_zvs = wd_expired && ((s>=1 && s<=3) || (s>=4 && s<=9 && ileg<0.));
+  const int ref_evt = active && ((cmp_ref && now<D_REF_UNTIL) || wd_ref);
+  const int zvs_evt = active && ((cmp_zvs && now<D_ZVS_UNTIL) || wd_zvs);
+  const int ol_exit_up = D_OL_COUNT>=OL_CYCLES && safe1up && D_SAFE1_UP_START>=0. && now-D_SAFE1_UP_START>=OL_EXIT_HOLD && age>=OL_EXIT_SETTLE && ileg < ref-OL_CURRENT_MARGIN && veq>vswn && t_ref<OL_EXIT_TMAX;
+  const int ol_exit_dn = D_OL_COUNT>=OL_CYCLES && safe1dn && D_SAFE1_DN_START>=0. && now-D_SAFE1_DN_START>=OL_EXIT_HOLD && age>=OL_EXIT_SETTLE && ileg > IN_I_ZVS+OL_CURRENT_MARGIN && vswn>veq && t_zvs<OL_EXIT_TMAX;
+  const int ol2_exit_up = D_OL2_COUNT>=OL2_CYCLES && safe2up && D_SAFE2_UP_START>=0. && now-D_SAFE2_UP_START>=OL2_EXIT_HOLD && age>=OL2_EXIT_SETTLE && ileg < ref-OL2_CURRENT_MARGIN && veq>vswn && t_ref<OL2_EXIT_TMAX;
+  const int ol2_exit_dn = D_OL2_COUNT>=OL2_CYCLES && safe2dn && D_SAFE2_DN_START>=0. && now-D_SAFE2_DN_START>=OL2_EXIT_HOLD && age>=OL2_EXIT_SETTLE && ileg > IN_I_ZVS+OL2_CURRENT_MARGIN && vswn>veq && t_zvs<OL2_EXIT_TMAX;
+
+  /* Each gate is active-high and internally delayed by TDT after request assertion.
+   * Negative half-wave swaps each complementary H/L pair. LF leg is EXTERNAL. */
+  if (IsMajorStep) {
+    OUT_G1H = (active && (neg ? plecs_req_low(1,s) : !plecs_req_low(1,s)) && D_PREV_REQ1H>0.5 && now-D_REQ1H_ON_START>=TDT) ? 1.0 : 0.0;
+    OUT_G1L = (active && (neg ? !plecs_req_low(1,s) : plecs_req_low(1,s)) && D_PREV_REQ1L>0.5 && now-D_REQ1L_ON_START>=TDT) ? 1.0 : 0.0;
+    OUT_G2H = (active && (neg ? plecs_req_low(2,s) : !plecs_req_low(2,s)) && D_PREV_REQ2H>0.5 && now-D_REQ2H_ON_START>=TDT) ? 1.0 : 0.0;
+    OUT_G2L = (active && (neg ? !plecs_req_low(2,s) : plecs_req_low(2,s)) && D_PREV_REQ2L>0.5 && now-D_REQ2L_ON_START>=TDT) ? 1.0 : 0.0;
+    OUT_G3H = (active && (neg ? plecs_req_low(3,s) : !plecs_req_low(3,s)) && D_PREV_REQ3H>0.5 && now-D_REQ3H_ON_START>=TDT) ? 1.0 : 0.0;
+    OUT_G3L = (active && (neg ? !plecs_req_low(3,s) : plecs_req_low(3,s)) && D_PREV_REQ3L>0.5 && now-D_REQ3L_ON_START>=TDT) ? 1.0 : 0.0;
+    DEBUG(DBG_MACHINE_STATE) = s;
+    DEBUG(DBG_OL_COUNT) = D_OL_COUNT;
+    DEBUG(DBG_OL2_COUNT) = D_OL2_COUNT;
+    DEBUG(DBG_AC_NEG) = neg;
+    DEBUG(DBG_AC_ACTIVE) = active;
+    DEBUG(DBG_AC_VIN) = vin;
+    DEBUG(DBG_AC_VCB) = cb;
+    DEBUG(DBG_AC_VSWN) = vswn;
+    DEBUG(DBG_AC_ILEG) = ileg;
+    DEBUG(DBG_AC_REF) = ref;
+    DEBUG(DBG_AC_IZVS_PHYS) = zvs_phys;
+    DEBUG(DBG_OL_VEQ) = veq;
+    DEBUG(DBG_OL_WINDOW) = ol_window;
+    DEBUG(DBG_OL2_WINDOW) = ol2_window;
+    DEBUG(DBG_REF_EVT) = ref_evt;
+    DEBUG(DBG_ZVS_EVT) = zvs_evt;
+    DEBUG(DBG_WD_EXPIRED) = wd_expired;
+    DEBUG(DBG_WD_AGE_US) = 1e6*age;
+    DEBUG(DBG_OL_AGE_US) = 1e6*age;
+    DEBUG(DBG_OL_EXIT_UP) = ol_exit_up;
+    DEBUG(DBG_OL_EXIT_DN) = ol_exit_dn;
+    DEBUG(DBG_OL2_EXIT_UP) = ol2_exit_up;
+    DEBUG(DBG_OL2_EXIT_DN) = ol2_exit_dn;
+    DEBUG(DBG_OL_TREF_US) = 1e6*t_ref;
+    DEBUG(DBG_OL_TZVS_US) = 1e6*t_zvs;
+    DEBUG(DBG_OL2_TREF_US) = 1e6*t_ref;
+    DEBUG(DBG_OL2_TZVS_US) = 1e6*t_zvs;
+    DEBUG(DBG_OL_SESSION_US) = (ol1_active && D_OL_SESSION_START>=0.) ? 1e6*(now-D_OL_SESSION_START) : 0.;
+    DEBUG(DBG_OL2_SESSION_US) = (ol2_active && D_OL2_SESSION_START>=0.) ? 1e6*(now-D_OL2_SESSION_START) : 0.;
+    DEBUG(DBG_OL_I_ALARM) = (fabs(IN_I_LEG)>OL_I_WARN || fabs(IN_I_LG)>OL_I_WARN || fabs(IN_I_LB)>OL_I_WARN);
+    DEBUG(DBG_OL_LONG_ALARM) = (ol1_active && D_OL_SESSION_START>=0. && now-D_OL_SESSION_START>OL_SESSION_WARN);
+    DEBUG(DBG_OL2_LONG_ALARM) = (ol2_active && D_OL2_SESSION_START>=0. && now-D_OL2_SESSION_START>OL2_SESSION_WARN);
+    DEBUG(DBG_VCB_TRACKING_ERROR) = cb-vin;
+    DEBUG(DBG_REF_CMP) = cmp_ref;
+    DEBUG(DBG_ZVS_CMP) = cmp_zvs;
+    DEBUG(DBG_OL_SAFE_UP) = safe1up;
+    DEBUG(DBG_OL_SAFE_DN) = safe1dn;
+    DEBUG(DBG_OL2_SAFE_UP) = safe2up;
+    DEBUG(DBG_OL2_SAFE_DN) = safe2dn;
+  }
+  /* Continuous-time root functions: current thresholds, entry/exit bands,
+   * grid polarity/zero blank and handover safety, to avoid missing events. */
+  ZCSignal(0) = IN_V_GRID_LN;
+  ZCSignal(1) = fabs(IN_V_GRID_LN)-AC_ZERO_V;
+  ZCSignal(2) = ileg-ref;
+  ZCSignal(3) = ileg-IN_I_ZVS;
+  ZCSignal(4) = mon1-(b1-OL_ENTRY_BAND);
+  ZCSignal(5) = mon1-(b1+OL_ENTRY_BAND);
+  ZCSignal(6) = mon2-(b2-OL2_ENTRY_BAND);
+  ZCSignal(7) = mon2-(b2+OL2_ENTRY_BAND);
+  ZCSignal(8) = veq-(b1+OL_EXIT_BAND);
+  ZCSignal(9) = veq-(b1-OL_EXIT_BAND);
+  ZCSignal(10) = veq-(b2+OL2_EXIT_BAND);
+  ZCSignal(11) = veq-(b2-OL2_EXIT_BAND);
+  ZCSignal(12) = vin-(b1+OL_GRID_MARGIN);
+  ZCSignal(13) = vin-(b1-OL_GRID_MARGIN);
+  ZCSignal(14) = vin-(b2+OL2_GRID_MARGIN);
+  ZCSignal(15) = vin-(b2-OL2_GRID_MARGIN);
+  ZCSignal(16) = fabs(cb-vin)-OL_ERR_MAX;
+  ZCSignal(17) = fabs(cb-vin)-OL2_ERR_MAX;
+  ZCSignal(18) = fabs(mon1-b1)-OL_REARM_BAND;
+  ZCSignal(19) = fabs(mon2-b2)-OL2_REARM_BAND;
+  ZCSignal(20) = ref-ileg-OL_CURRENT_MARGIN;
+  ZCSignal(21) = ileg-IN_I_ZVS-OL_CURRENT_MARGIN;
+  ZCSignal(22) = ref-ileg-OL2_CURRENT_MARGIN;
+  ZCSignal(23) = ileg-IN_I_ZVS-OL2_CURRENT_MARGIN;
+  ZCSignal(24) = veq-vswn;
+  ZCSignal(25) = ileg;
+  ZCSignal(26) = fabs(IN_I_LEG)-OL_I_WARN;
+  ZCSignal(27) = fabs(IN_I_LG)-OL_I_WARN;
+  ZCSignal(28) = fabs(IN_I_LB)-OL_I_WARN;
+  ZCSignal(29) = vin;
+}
